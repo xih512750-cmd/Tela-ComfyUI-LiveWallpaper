@@ -325,6 +325,8 @@ def find_comfy_python(comfy_dir: Path | None) -> Path:
         for cand in [
             comfy_dir.parent / "python_embeded" / "python.exe",
             comfy_dir / "python_embeded" / "python.exe",
+            comfy_dir.parent / "python" / "python.exe",
+            comfy_dir / "python" / "python.exe",
             comfy_dir.parent / "venv" / "Scripts" / "python.exe",
             comfy_dir / "venv" / "Scripts" / "python.exe",
             comfy_dir.parent / ".venv" / "Scripts" / "python.exe",
@@ -1155,7 +1157,12 @@ def cmd_pull_test(test_dir: Path, max_full_mb: int = 150) -> int:
 
 
 def prompt_comfy_dir(comfy_hint: str | None) -> Path | None:
+    if comfy_hint:
+        comfy_hint = comfy_hint.strip().strip('"').rstrip("\\/")
     comfy_dir = detect_comfy_dir(comfy_hint)
+    if comfy_hint and comfy_dir:
+        print(f"已确认 ComfyUI 目录：{comfy_dir}")
+        return comfy_dir
     if comfy_dir:
         print(f"自动检测到 ComfyUI 目录：{comfy_dir}")
         custom = input("直接回车确认，或把你的 ComfyUI 文件夹拖进来后回车：").strip().strip('"')
@@ -1205,7 +1212,7 @@ def interactive_menu(comfy_hint: str | None) -> int:
         print("  [5] 下载官方 Tela v0.6.1 运行时（自动识别驱动选 cu128/cu134，含 SHA-256 校验）")
         print("  [6] 在线验证全部 12 个模型源与官方 Tela 链接可用性")
         print("  [0] 退出")
-        choice = input("输入编号并回车 [3]: ").strip() or "3"
+        choice = input("输入编号并回车 [1]: ").strip() or "1"
 
         if choice == "0":
             return 0
@@ -1317,4 +1324,18 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+    try:
+        raise SystemExit(main())
+    except KeyboardInterrupt:
+        print("\n[已取消] 用户手动中断操作。")
+        raise SystemExit(130)
+    except Exception:
+        import traceback
+        print("\n[错误] 脚本运行出现未捕获异常：")
+        traceback.print_exc()
+        raise SystemExit(1)
