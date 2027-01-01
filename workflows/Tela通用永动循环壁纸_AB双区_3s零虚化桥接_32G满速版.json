@@ -1,0 +1,8153 @@
+{
+  "id": "b5918d83-1a55-4376-a81b-559cc5c096e9",
+  "revision": 0,
+  "last_node_id": 121,
+  "last_link_id": 135,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -40,
+        -320
+      ],
+      "size": [
+        3920,
+        270
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "title": "使用说明 / Quick Guide（32G 满速版 · 3.0s 双向潜空间桥接 · 0% 虚化）",
+      "color": "#253a47",
+      "bgcolor": "#192a35",
+      "widgets_values": [
+        "## 🚀 Tela × ComfyUI 通用 3.0s 零虚化真循环壁纸（32G 满速稳态版 · 三层灰度软锁 + 原生眨眼 · A/B 双区）\n\n- **三层灰度软锁 + 时序眨眼窗口（有微呼吸 + 真眨眼 + 0 塌肩 + 锐利眼部）**：\n  - **自由动效区（纯黑 `0.0`）**：蝴蝶翅膀、发尾、丝带、衣摆、雨丝、光影与背景 100% 自由运动（画面有特定动效物体如蝴蝶/火焰/水波时，请在 **`01 · 动效提示词`** 里直接点名写上！）。\n  - **躯干呼吸软锁（中灰 `0.55`）**：`★ A02H` 滑块一键调躯干呼吸幅度（`0.55` 推荐微呼吸不塌肩 / `0.0` 完全放开 / `1.0` 实心焊死），且后期绝不覆盖静态躯干。\n  - **脸部时序眨眼窗口（两头 `1.0` 锁原画、中段 `0.5s~1.5s` 放开 `0.0` 原生眨眼）**：由 `★ A02I` 与 `A11` 时序回贴联动，让 H3 原生自然眨眼 1 次，同时锁死循环接缝与非眨眼段的原画级眼部锐度；纯风景图自动跳过。\n- **专为 32G 内存 + RTX 5060 8G 显存调校**：`VRAM Budget = 6gb`、`RAM Budget = Custom 12GB`、`Preload Codecs = off`、`One Shot = on`、`Residency = Release After Run`（Pass 1→Pass 2 自动释放进程，杜绝内存保留线报错）。\n- **3.00s 零虚化真循环**：Pass 1（`90f`）+ Pass 2 双向惯性潜空间桥接（`39f`）+ 4 帧 160ms 微羽化 → 输出精确 **3.00s（72f @ 24fps → 144f @ 48fps）**。\n- **B 区（默认静音 Muted）**：挑出最满意的 1 条 `A_master_3s_24fps_loop_xxxxx.mp4` 载入紫色区 `B01 · LoadVideo`，选中紫色组按 **`Ctrl+M`** 启用跑 `SeedVR2 3B` 精修（已同步支持眨眼与微呼吸不覆盖）。"
+      ],
+      "widgets_values_named": {
+        "text": "## 🚀 Tela × ComfyUI 通用 3.0s 零虚化真循环壁纸（32G 满速版 · 方案 A 躯干核心锁 · A/B 双区）\n\n- **方案 A 躯干核心 + 人脸双重自动锁定（根治 2s 塌肩/头身分离/手部变形）**：\n  - 自动融合 **`face_yolov8m` 人脸遮罩** + **内缩 `-36px` 的 `person_yolov8m-seg` 躯干核心遮罩** → 锁死脸/眼/颈/双肩/躯干/手部（0px 塌肩），放开外圈发尾、红丝带、透明雨伞、雨丝、霓虹倒影、火焰与背景自由飘动；纯风景图自动跳过锁定（调整 `★ A02F` 内缩像素即可控范围）。\n- **专为 32G 内存 + RTX 5060 8G 显存调校（不走 16G 限速流式）**：\n  - `VRAM Budget = 6gb`、`RAM Budget = auto`、`One Shot = off`、`Residency = Automatic`（Pass 1 跑完直接热复用进 Pass 2）。\n- **彻底解决虚化重影与刹车停顿**：Pass 1 首尾同帧防漂移（`90f` 切头去尾留 `49f` 匀速主段）+ Pass 2 `39f` 双向惯性潜空间桥接 + 4 帧 160ms 微羽化 → 输出精确 **3.00s（72f @ 24fps → 144f @ 48fps）零虚化真循环**！\n- **接入上游生图流**：上游出图 `IMAGE` 拉 1 根线连到 **`★ 00 · 总入口 & 内存清场`** 即可；**720p/1080p** 只改 **`★ A09 · 目标分辨率总控`**。\n- **B 区（默认静音 Muted）**：满意后将 `A_master_3s_24fps_loop_xxxxx.mp4` 载入紫色区 `B01 · LoadVideo` → 选中紫色组按 **`Ctrl+M`** 启用跑一次 `SeedVR2 3B` 精修。"
+      }
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        0,
+        70
+      ],
+      "size": [
+        330,
+        350
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "image"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "title": "00A · 本地选图（直连上游时可忽略）",
+      "widgets_values": [
+        "wallpaper_rain_alley.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "wallpaper_rain_alley.jpg",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 3,
+      "type": "LayerUtility: PurgeVRAM V2",
+      "pos": [
+        390,
+        70
+      ],
+      "size": [
+        410,
+        130
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 1
+        },
+        {
+          "name": "purge_cache",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "purge_cache"
+          }
+        },
+        {
+          "name": "purge_models",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "purge_models"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "any",
+          "type": "*",
+          "links": [
+            2,
+            69,
+            89
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: PurgeVRAM V2"
+      },
+      "title": "★ 00 · 总入口 & 内存清场（上游出图 IMAGE 连此处）",
+      "color": "#1f4d5c",
+      "bgcolor": "#153540",
+      "widgets_values": [
+        true,
+        true
+      ],
+      "widgets_values_named": {
+        "purge_cache": true,
+        "purge_models": true
+      }
+    },
+    {
+      "id": 4,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        0,
+        460
+      ],
+      "size": [
+        800,
+        260
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            22,
+            48
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "title": "01 · 动效提示词（通用眨眼微呼吸模板；有蝴蝶/火焰/雨雪请直接点名写进这里）",
+      "widgets_values": [
+        "Locked static tripod camera, steady framing, gentle continuous looping ambient motion. The subject keeps their head, posture, and expression steady while performing one slow, gentle, natural eye blink and very subtle relaxed breathing. Soft light shimmer, floating dust motes or ambient particles drift smoothly, and loose hair strands, ribbons, clothing edges, and delicate foreground elements sway or flutter gently in a soft breeze. Crisp original anime illustration lineart and colors, smooth continuous loop."
+      ],
+      "widgets_values_named": {
+        "value": "Locked static tripod camera, steady framing, gentle continuous looping ambient motion. The subject keeps their head, posture, and expression steady while performing one slow, gentle, natural eye blink and very subtle relaxed breathing. Soft light shimmer, floating dust motes or ambient particles drift smoothly, and loose hair strands, ribbons, clothing edges, and delicate foreground elements sway or flutter gently in a soft breeze. Crisp original anime illustration lineart and colors, smooth continuous loop."
+      }
+    },
+    {
+      "id": 10,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        940,
+        70
+      ],
+      "size": [
+        330,
+        270
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscale_method"
+          }
+        },
+        {
+          "name": "keep_proportion",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "keep_proportion"
+          }
+        },
+        {
+          "name": "pad_color",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "pad_color"
+          }
+        },
+        {
+          "name": "crop_position",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "crop_position"
+          }
+        },
+        {
+          "name": "divisible_by",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "divisible_by"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3,
+            6,
+            13,
+            18,
+            19,
+            30,
+            59
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "title": "A01 · 自动对齐 16:9 (1312×736)",
+      "widgets_values": [
+        1312,
+        736,
+        "lanczos",
+        "crop",
+        "0, 0, 0",
+        "center",
+        32,
+        "cpu"
+      ],
+      "widgets_values_named": {
+        "width": 1312,
+        "height": 736,
+        "upscale_method": "lanczos",
+        "keep_proportion": "crop",
+        "pad_color": "0, 0, 0",
+        "crop_position": "center",
+        "divisible_by": 32,
+        "device": "cpu"
+      }
+    },
+    {
+      "id": 11,
+      "type": "UltralyticsDetectorProvider",
+      "pos": [
+        940,
+        380
+      ],
+      "size": [
+        330,
+        80
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "SEGM_DETECTOR",
+          "type": "SEGM_DETECTOR",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UltralyticsDetectorProvider"
+      },
+      "title": "A02 · 人脸检测模型 (YOLO)",
+      "widgets_values": [
+        "bbox/face_yolov8m.pt"
+      ],
+      "widgets_values_named": {
+        "model_name": "bbox/face_yolov8m.pt"
+      }
+    },
+    {
+      "id": 20,
+      "type": "MieTelaAddLoRA",
+      "pos": [
+        940,
+        500
+      ],
+      "size": [
+        330,
+        150
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "lora",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "lora"
+          }
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "strength"
+          }
+        },
+        {
+          "name": "apply_mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "apply_mode"
+          }
+        },
+        {
+          "name": "stack",
+          "type": "MIE_TELA_LORA_STACK",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "extra_loras",
+          "type": "STRING",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "extra_loras"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stack",
+          "type": "MIE_TELA_LORA_STACK",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaAddLoRA"
+      },
+      "title": "A03 · Turbo 8步 LoRA (branch)",
+      "widgets_values": [
+        "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+        1.0,
+        "branch",
+        "[]"
+      ],
+      "widgets_values_named": {
+        "lora": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+        "strength": 1.0,
+        "apply_mode": "branch",
+        "extra_loras": "[]"
+      }
+    },
+    {
+      "id": 21,
+      "type": "MieTelaH3Models",
+      "pos": [
+        940,
+        690
+      ],
+      "size": [
+        330,
+        220
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "checkpoint",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "checkpoint"
+          }
+        },
+        {
+          "name": "text_encoder",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "text_encoder"
+          }
+        },
+        {
+          "name": "video_vae",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "video_vae"
+          }
+        },
+        {
+          "name": "audio_vae",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "audio_vae"
+          }
+        },
+        {
+          "name": "lora_stack",
+          "type": "MIE_TELA_LORA_STACK",
+          "link": 16,
+          "shape": 7
+        },
+        {
+          "name": "plato_key",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "plato_key"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MIE_TELA_MODEL",
+          "links": [
+            21,
+            47
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaH3Models"
+      },
+      "title": "A04 · H3 满血权重 (NVFP4 + FP16 VAE)",
+      "widgets_values": [
+        "minimax-h3-fl2va-nvfp4.safetensors",
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax_h3_video_vae_fp16.safetensors",
+        "minimax_h3_audio_vae_fp32.safetensors",
+        "none"
+      ],
+      "widgets_values_named": {
+        "checkpoint": "minimax-h3-fl2va-nvfp4.safetensors",
+        "text_encoder": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "video_vae": "minimax_h3_video_vae_fp16.safetensors",
+        "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+        "plato_key": "none"
+      }
+    },
+    {
+      "id": 12,
+      "type": "MieTelaFaceDetection",
+      "pos": [
+        1320,
+        70
+      ],
+      "size": [
+        320,
+        250
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "IMAGE,VIDEO",
+          "link": 3
+        },
+        {
+          "name": "detector",
+          "type": "BBOX_DETECTOR",
+          "link": 4
+        },
+        {
+          "name": "confidence",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "confidence"
+          }
+        },
+        {
+          "name": "min_face",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "min_face"
+          }
+        },
+        {
+          "name": "max_fraction",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "max_fraction"
+          }
+        },
+        {
+          "name": "margin",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "margin"
+          }
+        },
+        {
+          "name": "smoothing",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "smoothing"
+          }
+        },
+        {
+          "name": "detect_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "detect_size"
+          }
+        },
+        {
+          "name": "protect",
+          "type": "MASK",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            111,
+            113
+          ]
+        },
+        {
+          "name": "has_face",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "preview",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "track",
+          "type": "MIE_TELA_FACE_TRACK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaFaceDetection"
+      },
+      "title": "A02B · 自动人脸遮罩（纯风景自动留空）",
+      "widgets_values": [
+        0.25,
+        18,
+        0.75,
+        0.1,
+        5,
+        960
+      ],
+      "widgets_values_named": {
+        "confidence": 0.25,
+        "min_face": 18,
+        "max_fraction": 0.75,
+        "margin": 0.1,
+        "smoothing": 5,
+        "detect_size": 960
+      }
+    },
+    {
+      "id": 101,
+      "type": "UltralyticsDetectorProvider",
+      "pos": [
+        940,
+        950
+      ],
+      "size": [
+        330,
+        80
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": []
+        },
+        {
+          "name": "SEGM_DETECTOR",
+          "type": "SEGM_DETECTOR",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UltralyticsDetectorProvider"
+      },
+      "title": "A02D · 人物躯干分割模型 (person_yolov8m-seg)",
+      "widgets_values": [
+        "segm/person_yolov8m-seg.pt"
+      ],
+      "widgets_values_named": {
+        "model_name": "segm/person_yolov8m-seg.pt"
+      }
+    },
+    {
+      "id": 102,
+      "type": "SegmDetectorCombined_v2",
+      "pos": [
+        1320,
+        350
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "segm_detector",
+          "type": "SEGM_DETECTOR",
+          "link": 5
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "threshold",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "threshold"
+          }
+        },
+        {
+          "name": "dilation",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "dilation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SegmDetectorCombined_v2"
+      },
+      "title": "A02E · 自动人物分割（纯风景自动留空）",
+      "widgets_values": [
+        0.35,
+        0
+      ],
+      "widgets_values_named": {
+        "threshold": 0.35,
+        "dilation": 0
+      }
+    },
+    {
+      "id": 103,
+      "type": "GrowMask",
+      "pos": [
+        1320,
+        505
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 7
+        },
+        {
+          "name": "expand",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "expand"
+          }
+        },
+        {
+          "name": "tapered_corners",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "tapered_corners"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            112
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GrowMask"
+      },
+      "title": "★ A02F · 躯干核心内缩 (-36=放开发尾 / 0=锁全身)",
+      "color": "#1d5938",
+      "bgcolor": "#133d26",
+      "widgets_values": [
+        -36,
+        true
+      ],
+      "widgets_values_named": {
+        "expand": -36,
+        "tapered_corners": true
+      }
+    },
+    {
+      "id": 104,
+      "type": "MaskComposite",
+      "pos": [
+        1840,
+        520
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 119
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 120
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "operation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "operation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            121
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "title": "A02G5 · 合成 Pass1 三层时序遮罩 (脸眨眼+躯干0.55)",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 105,
+      "type": "MaskToImage",
+      "pos": [
+        2470,
+        230
+      ],
+      "size": [
+        260,
+        60
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 124
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "title": "遮罩转预览图"
+    },
+    {
+      "id": 13,
+      "type": "ImpactGaussianBlurMask",
+      "pos": [
+        1320,
+        795
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 111
+        },
+        {
+          "name": "kernel_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "kernel_size"
+          }
+        },
+        {
+          "name": "sigma",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "sigma"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            118,
+            122,
+            127
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImpactGaussianBlurMask"
+      },
+      "title": "A02C · 人脸边缘柔化羽化 (M_face)",
+      "widgets_values": [
+        25,
+        10.0
+      ],
+      "widgets_values_named": {
+        "kernel_size": 25,
+        "sigma": 10.0
+      }
+    },
+    {
+      "id": 16,
+      "type": "PreviewImage",
+      "pos": [
+        2470,
+        325
+      ],
+      "size": [
+        260,
+        220
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "title": "预览 · 白色=最终锁定区（脸+躯干核心）"
+    },
+    {
+      "id": 22,
+      "type": "MieTelaRuntimeSettingsV2",
+      "pos": [
+        2060,
+        630
+      ],
+      "size": [
+        360,
+        330
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vram_budget",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "vram_budget"
+          }
+        },
+        {
+          "name": "attention_mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention_mode"
+          }
+        },
+        {
+          "name": "vae_tileshare",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "vae_tileshare"
+          }
+        },
+        {
+          "name": "residency_policy",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "residency_policy"
+          }
+        },
+        {
+          "name": "preload_codecs",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "preload_codecs"
+          }
+        },
+        {
+          "name": "ram_budget",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "ram_budget"
+          }
+        },
+        {
+          "name": "ram_budget.amount",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "ram_budget.amount"
+          }
+        },
+        {
+          "name": "ram_budget.unit",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "ram_budget.unit"
+          }
+        },
+        {
+          "name": "gpu_limit",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "gpu_limit"
+          }
+        },
+        {
+          "name": "refiner_residency",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "refiner_residency"
+          }
+        },
+        {
+          "name": "strict_fastpath",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "strict_fastpath"
+          }
+        },
+        {
+          "name": "keep_comfy_models",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "keep_comfy_models"
+          }
+        },
+        {
+          "name": "one_shot",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "one_shot"
+          }
+        },
+        {
+          "name": "gpu_device",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "gpu_device"
+          }
+        },
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "links": [
+            17,
+            63
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaRuntimeSettingsV2"
+      },
+      "title": "32G 满速稳态设置 (6G显存 / RAM 12GB / 阶段卸载防爆内存)",
+      "widgets_values": [
+        "6gb",
+        "spark",
+        false,
+        "Release After Run",
+        "off",
+        "Custom",
+        12,
+        "GB",
+        "default",
+        "auto",
+        "default",
+        false,
+        "on",
+        "Follow ComfyUI"
+      ],
+      "widgets_values_named": {
+        "vram_budget": "6gb",
+        "attention_mode": "spark",
+        "vae_tileshare": false,
+        "residency_policy": "Release After Run",
+        "preload_codecs": "off",
+        "ram_budget": "Custom",
+        "ram_budget.amount": 12,
+        "ram_budget.unit": "GB",
+        "gpu_limit": "default",
+        "refiner_residency": "auto",
+        "strict_fastpath": "default",
+        "keep_comfy_models": false,
+        "one_shot": "on",
+        "gpu_device": "Follow ComfyUI"
+      }
+    },
+    {
+      "id": 14,
+      "type": "RepeatImageBatch",
+      "pos": [
+        1700,
+        70
+      ],
+      "size": [
+        300,
+        90
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "name": "amount",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "amount"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RepeatImageBatch"
+      },
+      "title": "Pass1 · 展开 90 帧静画布 (3s档)",
+      "widgets_values": [
+        90
+      ],
+      "widgets_values_named": {
+        "amount": 90
+      }
+    },
+    {
+      "id": 15,
+      "type": "MieTelaH3Canvas",
+      "pos": [
+        1700,
+        200
+      ],
+      "size": [
+        300,
+        270
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "VIDEO,IMAGE",
+          "link": 14
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "denoise"
+          }
+        },
+        {
+          "name": "diff_diffusion",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "diff_diffusion"
+          }
+        },
+        {
+          "name": "facefix",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "facefix"
+          }
+        },
+        {
+          "name": "invert",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "invert"
+          }
+        },
+        {
+          "name": "grow",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "grow"
+          }
+        },
+        {
+          "name": "feather",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "feather"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 121,
+          "shape": 7
+        },
+        {
+          "name": "frame_policy",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "frame_policy"
+          }
+        },
+        {
+          "name": "facefix_megapixels",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "facefix_megapixels"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "canvas",
+          "type": "MIE_TELA_H3_CANVAS",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaH3Canvas"
+      },
+      "title": "Pass1 · 三层软锁+眨眼画布 (invert=True)",
+      "widgets_values": [
+        1.0,
+        "on",
+        false,
+        true,
+        0,
+        0,
+        "Strict",
+        0.0
+      ],
+      "widgets_values_named": {
+        "denoise": 1.0,
+        "diff_diffusion": "on",
+        "facefix": false,
+        "invert": true,
+        "grow": 0,
+        "feather": 0,
+        "frame_policy": "Strict",
+        "facefix_megapixels": 0.0
+      }
+    },
+    {
+      "id": 24,
+      "type": "MieTelaFL2VAReferences",
+      "pos": [
+        1700,
+        510
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "link": 18,
+          "shape": 7
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "link": 19,
+          "shape": 7
+        },
+        {
+          "name": "source_audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "canvas",
+          "type": "MIE_TELA_H3_CANVAS",
+          "link": 20,
+          "shape": 7
+        },
+        {
+          "name": "lock_start_s",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "lock_start_s"
+          }
+        },
+        {
+          "name": "lock_end_s",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "lock_end_s"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "references",
+          "type": "MIE_TELA_FL2VA_REFERENCES",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaFL2VAReferences"
+      },
+      "title": "Pass1 · 首尾同帧双锚（锁定骨架不漂移！）",
+      "widgets_values": [
+        0.0,
+        0.0
+      ],
+      "widgets_values_named": {
+        "lock_start_s": 0.0,
+        "lock_end_s": 0.0
+      }
+    },
+    {
+      "id": 23,
+      "type": "MieTelaTuningSettings",
+      "pos": [
+        1700,
+        720
+      ],
+      "size": [
+        300,
+        330
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "cuda_graph",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "cuda_graph"
+          }
+        },
+        {
+          "name": "qkv_chunk",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "qkv_chunk"
+          }
+        },
+        {
+          "name": "spark_tuning",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "spark_tuning"
+          }
+        },
+        {
+          "name": "reuse",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "reuse"
+          }
+        },
+        {
+          "name": "attention_precision",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "attention_precision"
+          }
+        },
+        {
+          "name": "decoder_precision",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "decoder_precision"
+          }
+        },
+        {
+          "name": "text_quant",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "text_quant"
+          }
+        },
+        {
+          "name": "ref_tokens",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "ref_tokens"
+          }
+        },
+        {
+          "name": "ref_cache",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "ref_cache"
+          }
+        },
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "link": 17,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "links": [
+            24,
+            50
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaTuningSettings"
+      },
+      "title": "FP16 视频解码器精度锁定",
+      "widgets_values": [
+        "default",
+        "default",
+        "default",
+        "default",
+        "default",
+        "fp16",
+        "default",
+        "default",
+        "default"
+      ],
+      "widgets_values_named": {
+        "cuda_graph": "default",
+        "qkv_chunk": "default",
+        "spark_tuning": "default",
+        "reuse": "default",
+        "attention_precision": "default",
+        "decoder_precision": "fp16",
+        "text_quant": "default",
+        "ref_tokens": "default",
+        "ref_cache": "default"
+      }
+    },
+    {
+      "id": 25,
+      "type": "MieTelaFL2VASamplerV2",
+      "pos": [
+        2060,
+        70
+      ],
+      "size": [
+        360,
+        520
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MIE_TELA_MODEL",
+          "link": 21
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 22
+        },
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "start_from",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "start_from"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "sampler",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "sampler"
+          }
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "denoise"
+          }
+        },
+        {
+          "name": "references",
+          "type": "MIE_TELA_FL2VA_REFERENCES",
+          "link": 23,
+          "shape": 7
+        },
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "link": 24,
+          "shape": 7
+        },
+        {
+          "name": "video_shift",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "video_shift"
+          }
+        },
+        {
+          "name": "audio_shift",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "audio_shift"
+          }
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "sampler_override",
+          "type": "SAMPLER",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "length"
+          }
+        },
+        {
+          "name": "audio_mode",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "audio_mode"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_latent",
+          "type": "LATENT",
+          "links": []
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            25,
+            52,
+            53
+          ]
+        },
+        {
+          "name": "AV Latent",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaFL2VASamplerV2"
+      },
+      "title": "★ Pass1 · H3 防漂移主采样 (90f = 3.75s)",
+      "color": "#1d5938",
+      "bgcolor": "#133d26",
+      "widgets_values": [
+        "empty latent",
+        20261230,
+        "randomize",
+        8,
+        "lcm",
+        "default",
+        1.0,
+        12.0,
+        3.0,
+        1312,
+        736,
+        90,
+        "none"
+      ],
+      "widgets_values_named": {
+        "start_from": "empty latent",
+        "seed": 20261230,
+        "control_after_generate": "randomize",
+        "steps": 8,
+        "sampler": "lcm",
+        "scheduler": "default",
+        "denoise": 1.0,
+        "video_shift": 12.0,
+        "audio_shift": 3.0,
+        "width": 1312,
+        "height": 736,
+        "length": 90,
+        "audio_mode": "none"
+      }
+    },
+    {
+      "id": 30,
+      "type": "ImageFromBatch",
+      "pos": [
+        2470,
+        70
+      ],
+      "size": [
+        260,
+        120
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 25
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            26,
+            27
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "切头去尾 → 保留精华主段 Body (f12..f60 共49帧)",
+      "color": "#1d5938",
+      "bgcolor": "#133d26",
+      "widgets_values": [
+        12,
+        49
+      ],
+      "widgets_values_named": {
+        "batch_index": 12,
+        "length": 49
+      }
+    },
+    {
+      "id": 80,
+      "type": "ImageFromBatch",
+      "pos": [
+        2860,
+        70
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            28,
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "B1 · 取 Body 末尾 8 帧 (带出段惯性)",
+      "widgets_values": [
+        41,
+        8
+      ],
+      "widgets_values_named": {
+        "batch_index": 41,
+        "length": 8
+      }
+    },
+    {
+      "id": 81,
+      "type": "ImageFromBatch",
+      "pos": [
+        2860,
+        210
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 27
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            29,
+            34
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "B2 · 取 Body 开头 8 帧 (带入段惯性)",
+      "widgets_values": [
+        0,
+        8
+      ],
+      "widgets_values_named": {
+        "batch_index": 0,
+        "length": 8
+      }
+    },
+    {
+      "id": 84,
+      "type": "RepeatImageBatch",
+      "pos": [
+        2860,
+        350
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 30
+        },
+        {
+          "name": "amount",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "amount"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RepeatImageBatch"
+      },
+      "title": "B3 · 中段 23 帧原图底布 (锁脸载体)",
+      "widgets_values": [
+        23
+      ],
+      "widgets_values_named": {
+        "amount": 23
+      }
+    },
+    {
+      "id": 85,
+      "type": "ImageBatch",
+      "pos": [
+        2860,
+        480
+      ],
+      "size": [
+        280,
+        80
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 31
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageBatch"
+      },
+      "title": "拼前 31 帧 (Tail8 + Mid23)"
+    },
+    {
+      "id": 86,
+      "type": "ImageBatch",
+      "pos": [
+        2860,
+        600
+      ],
+      "size": [
+        280,
+        80
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 33
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            42
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageBatch"
+      },
+      "title": "拼 39 帧桥接画布 (Tail8+Mid23+Head8)"
+    },
+    {
+      "id": 82,
+      "type": "ImageFromBatch",
+      "pos": [
+        2860,
+        720
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 28
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "桥接首帧锚 (Tail8[0])",
+      "widgets_values": [
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "batch_index": 0,
+        "length": 1
+      }
+    },
+    {
+      "id": 83,
+      "type": "ImageFromBatch",
+      "pos": [
+        2860,
+        860
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 29
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            45
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "桥接尾帧锚 (Head8[7])",
+      "widgets_values": [
+        7,
+        1
+      ],
+      "widgets_values_named": {
+        "batch_index": 7,
+        "length": 1
+      }
+    },
+    {
+      "id": 87,
+      "type": "SolidMask",
+      "pos": [
+        3190,
+        70
+      ],
+      "size": [
+        280,
+        120
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            35
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "title": "M1 · 纯黑锁帧遮罩 (value=0.0)",
+      "widgets_values": [
+        0.0,
+        1312,
+        736
+      ],
+      "widgets_values_named": {
+        "value": 0.0,
+        "width": 1312,
+        "height": 736
+      }
+    },
+    {
+      "id": 88,
+      "type": "MaskExpandBatch+",
+      "pos": [
+        3190,
+        230
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 35
+        },
+        {
+          "name": "size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "size"
+          }
+        },
+        {
+          "name": "method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "method"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            38,
+            41
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskExpandBatch+"
+      },
+      "title": "M2 · 重复 8 帧纯黑锁定掩码",
+      "widgets_values": [
+        8,
+        "repeat all"
+      ],
+      "widgets_values_named": {
+        "size": 8,
+        "method": "repeat all"
+      }
+    },
+    {
+      "id": 89,
+      "type": "InvertMask",
+      "pos": [
+        3190,
+        370
+      ],
+      "size": [
+        280,
+        70
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 125
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            37
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "InvertMask"
+      },
+      "title": "M3 · 反转Pass2遮罩 (背景1.0/躯干0.45呼吸/人脸0.0锁)"
+    },
+    {
+      "id": 90,
+      "type": "MaskExpandBatch+",
+      "pos": [
+        3190,
+        480
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 37
+        },
+        {
+          "name": "size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "size"
+          }
+        },
+        {
+          "name": "method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "method"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            39
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskExpandBatch+"
+      },
+      "title": "M4 · 重复 23 帧 AI 桥接掩码",
+      "widgets_values": [
+        23,
+        "repeat all"
+      ],
+      "widgets_values_named": {
+        "size": 23,
+        "method": "repeat all"
+      }
+    },
+    {
+      "id": 91,
+      "type": "MaskBatch+",
+      "pos": [
+        3190,
+        620
+      ],
+      "size": [
+        280,
+        80
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask1",
+          "type": "MASK",
+          "link": 38
+        },
+        {
+          "name": "mask2",
+          "type": "MASK",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            40
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskBatch+"
+      },
+      "title": "M5 · 拼前 31 帧掩码 (黑8 + 桥23)"
+    },
+    {
+      "id": 92,
+      "type": "MaskBatch+",
+      "pos": [
+        3190,
+        740
+      ],
+      "size": [
+        280,
+        80
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask1",
+          "type": "MASK",
+          "link": 40
+        },
+        {
+          "name": "mask2",
+          "type": "MASK",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            43
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskBatch+"
+      },
+      "title": "M6 · 拼 39 帧时序掩码 (黑8+桥23+黑8)"
+    },
+    {
+      "id": 93,
+      "type": "MieTelaH3Canvas",
+      "pos": [
+        3520,
+        70
+      ],
+      "size": [
+        300,
+        270
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "VIDEO,IMAGE",
+          "link": 42
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "denoise"
+          }
+        },
+        {
+          "name": "diff_diffusion",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "diff_diffusion"
+          }
+        },
+        {
+          "name": "facefix",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "facefix"
+          }
+        },
+        {
+          "name": "invert",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "invert"
+          }
+        },
+        {
+          "name": "grow",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "grow"
+          }
+        },
+        {
+          "name": "feather",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "feather"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 43,
+          "shape": 7
+        },
+        {
+          "name": "frame_policy",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "frame_policy"
+          }
+        },
+        {
+          "name": "facefix_megapixels",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "facefix_megapixels"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "canvas",
+          "type": "MIE_TELA_H3_CANVAS",
+          "links": [
+            46
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaH3Canvas"
+      },
+      "title": "Pass2 · 39帧时序桥接画布 (invert=False)",
+      "widgets_values": [
+        1.0,
+        "on",
+        false,
+        false,
+        0,
+        0,
+        "Strict",
+        0.0
+      ],
+      "widgets_values_named": {
+        "denoise": 1.0,
+        "diff_diffusion": "on",
+        "facefix": false,
+        "invert": false,
+        "grow": 0,
+        "feather": 0,
+        "frame_policy": "Strict",
+        "facefix_megapixels": 0.0
+      }
+    },
+    {
+      "id": 94,
+      "type": "MieTelaFL2VAReferences",
+      "pos": [
+        3520,
+        380
+      ],
+      "size": [
+        300,
+        170
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "first_frame",
+          "type": "IMAGE",
+          "link": 44,
+          "shape": 7
+        },
+        {
+          "name": "last_frame",
+          "type": "IMAGE",
+          "link": 45,
+          "shape": 7
+        },
+        {
+          "name": "source_audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "canvas",
+          "type": "MIE_TELA_H3_CANVAS",
+          "link": 46,
+          "shape": 7
+        },
+        {
+          "name": "lock_start_s",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "lock_start_s"
+          }
+        },
+        {
+          "name": "lock_end_s",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "lock_end_s"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "references",
+          "type": "MIE_TELA_FL2VA_REFERENCES",
+          "links": [
+            49
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaFL2VAReferences"
+      },
+      "title": "Pass2 · 双向惯性桥接引用",
+      "widgets_values": [
+        0.0,
+        0.0
+      ],
+      "widgets_values_named": {
+        "lock_start_s": 0.0,
+        "lock_end_s": 0.0
+      }
+    },
+    {
+      "id": 95,
+      "type": "MieTelaFL2VASamplerV2",
+      "pos": [
+        3870,
+        70
+      ],
+      "size": [
+        360,
+        520
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MIE_TELA_MODEL",
+          "link": 47
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 48
+        },
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "start_from",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "start_from"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "sampler",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "sampler"
+          }
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "denoise"
+          }
+        },
+        {
+          "name": "references",
+          "type": "MIE_TELA_FL2VA_REFERENCES",
+          "link": 49,
+          "shape": 7
+        },
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "link": 50,
+          "shape": 7
+        },
+        {
+          "name": "video_shift",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "video_shift"
+          }
+        },
+        {
+          "name": "audio_shift",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "audio_shift"
+          }
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "sampler_override",
+          "type": "SAMPLER",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "length"
+          }
+        },
+        {
+          "name": "audio_mode",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "audio_mode"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_latent",
+          "type": "LATENT",
+          "links": []
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            51
+          ]
+        },
+        {
+          "name": "AV Latent",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaFL2VASamplerV2"
+      },
+      "title": "★ Pass2 · H3 39帧潜空间桥接采样 (约30秒)",
+      "color": "#23426b",
+      "bgcolor": "#162b47",
+      "widgets_values": [
+        "empty latent",
+        20261231,
+        "randomize",
+        8,
+        "lcm",
+        "default",
+        1.0,
+        12.0,
+        3.0,
+        1312,
+        736,
+        39,
+        "none"
+      ],
+      "widgets_values_named": {
+        "start_from": "empty latent",
+        "seed": 20261231,
+        "control_after_generate": "randomize",
+        "steps": 8,
+        "sampler": "lcm",
+        "scheduler": "default",
+        "denoise": 1.0,
+        "video_shift": 12.0,
+        "audio_shift": 3.0,
+        "width": 1312,
+        "height": 736,
+        "length": 39,
+        "audio_mode": "none"
+      }
+    },
+    {
+      "id": 96,
+      "type": "ImageFromBatch",
+      "pos": [
+        4280,
+        70
+      ],
+      "size": [
+        290,
+        100
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 51
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            55
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "裁出纯 AI 桥接段 Bridge (f8..f30 共23帧)",
+      "widgets_values": [
+        8,
+        23
+      ],
+      "widgets_values_named": {
+        "batch_index": 8,
+        "length": 23
+      }
+    },
+    {
+      "id": 98,
+      "type": "ImageFromBatch",
+      "pos": [
+        4280,
+        200
+      ],
+      "size": [
+        290,
+        100
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 52
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            54
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "主段+4帧顺延 (f12..f64 共53帧)",
+      "widgets_values": [
+        12,
+        53
+      ],
+      "widgets_values_named": {
+        "batch_index": 12,
+        "length": 53
+      }
+    },
+    {
+      "id": 99,
+      "type": "ImageFromBatch",
+      "pos": [
+        4280,
+        330
+      ],
+      "size": [
+        290,
+        100
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 53
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            57
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "入段前4帧引导 (f8..f11 共4帧)",
+      "widgets_values": [
+        8,
+        4
+      ],
+      "widgets_values_named": {
+        "batch_index": 8,
+        "length": 4
+      }
+    },
+    {
+      "id": 100,
+      "type": "CrossFadeImages",
+      "pos": [
+        4280,
+        460
+      ],
+      "size": [
+        290,
+        170
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images_1",
+          "type": "IMAGE",
+          "link": 54
+        },
+        {
+          "name": "images_2",
+          "type": "IMAGE",
+          "link": 55
+        },
+        {
+          "name": "interpolation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "interpolation"
+          }
+        },
+        {
+          "name": "transition_start_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "transition_start_index"
+          }
+        },
+        {
+          "name": "transitioning_frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "transitioning_frames"
+          }
+        },
+        {
+          "name": "start_level",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_level"
+          }
+        },
+        {
+          "name": "end_level",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "end_level"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            56
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CrossFadeImages"
+      },
+      "title": "桥接入段 4帧微羽化 (160ms 消跳变)",
+      "widgets_values": [
+        "ease_in_out",
+        -4,
+        4,
+        0.0,
+        1.0
+      ],
+      "widgets_values_named": {
+        "interpolation": "ease_in_out",
+        "transition_start_index": -4,
+        "transitioning_frames": 4,
+        "start_level": 0.0,
+        "end_level": 1.0
+      }
+    },
+    {
+      "id": 97,
+      "type": "CrossFadeImages",
+      "pos": [
+        4280,
+        660
+      ],
+      "size": [
+        290,
+        170
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images_1",
+          "type": "IMAGE",
+          "link": 56
+        },
+        {
+          "name": "images_2",
+          "type": "IMAGE",
+          "link": 57
+        },
+        {
+          "name": "interpolation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "interpolation"
+          }
+        },
+        {
+          "name": "transition_start_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "transition_start_index"
+          }
+        },
+        {
+          "name": "transitioning_frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "transitioning_frames"
+          }
+        },
+        {
+          "name": "start_level",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_level"
+          }
+        },
+        {
+          "name": "end_level",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "end_level"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            58
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CrossFadeImages"
+      },
+      "title": "★ 桥接出段 4帧微羽化 → 精确 72帧真循环",
+      "color": "#23426b",
+      "bgcolor": "#162b47",
+      "widgets_values": [
+        "ease_in_out",
+        -4,
+        4,
+        0.0,
+        1.0
+      ],
+      "widgets_values_named": {
+        "interpolation": "ease_in_out",
+        "transition_start_index": -4,
+        "transitioning_frames": 4,
+        "start_level": 0.0,
+        "end_level": 1.0
+      }
+    },
+    {
+      "id": 33,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        4620,
+        460
+      ],
+      "size": [
+        290,
+        150
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 58
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 59
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "resize_source",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "resize_source"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 128,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            61
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "title": "24fps 母带非眨眼脸部锐度回贴 (不盖眨眼与呼吸)",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 34,
+      "type": "CreateVideo",
+      "pos": [
+        4620,
+        650
+      ],
+      "size": [
+        290,
+        120
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 61
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "bit_depth",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "bit_depth"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            62
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "title": "封装 3.00s 24fps 母带",
+      "widgets_values": [
+        24,
+        8
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": 8
+      }
+    },
+    {
+      "id": 35,
+      "type": "SaveVideo",
+      "pos": [
+        4620,
+        70
+      ],
+      "size": [
+        290,
+        350
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 62
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        },
+        {
+          "name": "format",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "format"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "codec"
+          }
+        },
+        {
+          "name": "codec.encoding",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "codec.encoding"
+          }
+        },
+        {
+          "name": "codec.encoding.crf",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "codec.encoding.crf"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            65
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "title": "★ 存档 3s 24fps 永动母带（供B区精修）",
+      "color": "#23426b",
+      "bgcolor": "#162b47",
+      "widgets_values": [
+        "wallpaper/A_master_3s_24fps_loop",
+        "mp4",
+        "h264",
+        "re-encode",
+        14.0
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "wallpaper/A_master_3s_24fps_loop",
+        "format": "mp4",
+        "codec": "h264",
+        "codec.encoding": "re-encode",
+        "codec.encoding.crf": 14.0
+      }
+    },
+    {
+      "id": 40,
+      "type": "MieTelaUpscalerOptionsV2",
+      "pos": [
+        5040,
+        70
+      ],
+      "size": [
+        380,
+        320
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "upscaler",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscaler"
+          }
+        },
+        {
+          "name": "decoder",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "decoder"
+          }
+        },
+        {
+          "name": "scale",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "scale"
+          }
+        },
+        {
+          "name": "scale.value",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "scale.value"
+          }
+        },
+        {
+          "name": "quant",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "quant"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "family",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "family"
+          }
+        },
+        {
+          "name": "family.detail",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "family.detail"
+          }
+        },
+        {
+          "name": "family.detail.value",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "family.detail.value"
+          }
+        },
+        {
+          "name": "family.interval",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "family.interval"
+          }
+        },
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "link": 63,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "links": [
+            64
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaUpscalerOptionsV2"
+      },
+      "title": "A07 · RelayVSR ×2 超分配置 (约20秒出2K)",
+      "widgets_values": [
+        "diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+        "vae/relayvsr_flash_vae_x2_fp32.safetensors",
+        "Custom",
+        2.0,
+        "default",
+        "default",
+        "RelayVSR",
+        "Custom",
+        1.0,
+        "default"
+      ],
+      "widgets_values_named": {
+        "upscaler": "diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+        "decoder": "vae/relayvsr_flash_vae_x2_fp32.safetensors",
+        "scale": "Custom",
+        "scale.value": 2.0,
+        "quant": "default",
+        "seed": "default",
+        "family": "RelayVSR",
+        "family.detail": "Custom",
+        "family.detail.value": 1.0,
+        "family.interval": "default"
+      }
+    },
+    {
+      "id": 41,
+      "type": "MieTelaVideoUpscalerV2",
+      "pos": [
+        5040,
+        430
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "link": 64
+        },
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 65
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            66
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaVideoUpscalerV2"
+      },
+      "title": "A08 · RelayVSR ×2 视频超分"
+    },
+    {
+      "id": 42,
+      "type": "GetVideoComponents",
+      "pos": [
+        5040,
+        580
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 66
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            67
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "bit_depth",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "title": "解包超分帧序列"
+    },
+    {
+      "id": 43,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        5470,
+        70
+      ],
+      "size": [
+        340,
+        270
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 67
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscale_method"
+          }
+        },
+        {
+          "name": "keep_proportion",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "keep_proportion"
+          }
+        },
+        {
+          "name": "pad_color",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "pad_color"
+          }
+        },
+        {
+          "name": "crop_position",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "crop_position"
+          }
+        },
+        {
+          "name": "divisible_by",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "divisible_by"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            68
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            70
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            71
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "title": "★ A09 · 目标分辨率总控 (改 1920×1080 或 1280×720)",
+      "color": "#8a5a18",
+      "bgcolor": "#57390f",
+      "widgets_values": [
+        1920,
+        1080,
+        "lanczos",
+        "crop",
+        "0, 0, 0",
+        "center",
+        2,
+        "cpu"
+      ],
+      "widgets_values_named": {
+        "width": 1920,
+        "height": 1080,
+        "upscale_method": "lanczos",
+        "keep_proportion": "crop",
+        "pad_color": "0, 0, 0",
+        "crop_position": "center",
+        "divisible_by": 2,
+        "device": "cpu"
+      }
+    },
+    {
+      "id": 44,
+      "type": "ImageCASharpening+",
+      "pos": [
+        5470,
+        380
+      ],
+      "size": [
+        340,
+        90
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 68
+        },
+        {
+          "name": "amount",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "amount"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            72
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCASharpening+"
+      },
+      "title": "A10 · FidelityFX CAS 清晰化 (0.40)",
+      "widgets_values": [
+        0.4
+      ],
+      "widgets_values_named": {
+        "amount": 0.4
+      }
+    },
+    {
+      "id": 45,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        5470,
+        510
+      ],
+      "size": [
+        340,
+        270
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 69
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 70,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 71,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscale_method"
+          }
+        },
+        {
+          "name": "keep_proportion",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "keep_proportion"
+          }
+        },
+        {
+          "name": "pad_color",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "pad_color"
+          }
+        },
+        {
+          "name": "crop_position",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "crop_position"
+          }
+        },
+        {
+          "name": "divisible_by",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "divisible_by"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            73
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "title": "原图同步缩放到目标分辨率",
+      "widgets_values": [
+        1920,
+        1080,
+        "lanczos",
+        "crop",
+        "0, 0, 0",
+        "center",
+        2,
+        "cpu"
+      ],
+      "widgets_values_named": {
+        "width": 1920,
+        "height": 1080,
+        "upscale_method": "lanczos",
+        "keep_proportion": "crop",
+        "pad_color": "0, 0, 0",
+        "crop_position": "center",
+        "divisible_by": 2,
+        "device": "cpu"
+      }
+    },
+    {
+      "id": 46,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        5470,
+        820
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 72
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 73
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "resize_source",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "resize_source"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 129,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            75
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "title": "A11 · 目标分辨率非眨眼脸部锐度回贴 (不盖眨眼与呼吸)",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 50,
+      "type": "LayerUtility: PurgeVRAM V2",
+      "pos": [
+        5860,
+        70
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 75
+        },
+        {
+          "name": "purge_cache",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "purge_cache"
+          }
+        },
+        {
+          "name": "purge_models",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "purge_models"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "any",
+          "type": "*",
+          "links": [
+            76,
+            77
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: PurgeVRAM V2"
+      },
+      "title": "RIFE 前显存/缓存清场",
+      "widgets_values": [
+        true,
+        true
+      ],
+      "widgets_values_named": {
+        "purge_cache": true,
+        "purge_models": true
+      }
+    },
+    {
+      "id": 51,
+      "type": "ImageFromBatch",
+      "pos": [
+        5860,
+        220
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 76
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            78
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "取第 0 帧补尾（无缝插帧关键）",
+      "widgets_values": [
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "batch_index": 0,
+        "length": 1
+      }
+    },
+    {
+      "id": 52,
+      "type": "ImageBatch",
+      "pos": [
+        5860,
+        360
+      ],
+      "size": [
+        320,
+        80
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 77
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 78
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            80
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageBatch"
+      },
+      "title": "拼接 73 帧闭环序列"
+    },
+    {
+      "id": 53,
+      "type": "FrameInterpolationModelLoader",
+      "pos": [
+        5860,
+        480
+      ],
+      "size": [
+        320,
+        80
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INTERP_MODEL",
+          "type": "INTERP_MODEL",
+          "links": [
+            79
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolationModelLoader"
+      },
+      "title": "RIFE v4.25 补帧模型",
+      "widgets_values": [
+        "rife_v4.25.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "rife_v4.25.safetensors"
+      }
+    },
+    {
+      "id": 54,
+      "type": "FrameInterpolate",
+      "pos": [
+        5860,
+        600
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "interp_model",
+          "type": "INTERP_MODEL",
+          "link": 79
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 80
+        },
+        {
+          "name": "multiplier",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "multiplier"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            81
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolate"
+      },
+      "title": "A12 · RIFE ×2 插帧 (24→48fps)",
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "multiplier": 2
+      }
+    },
+    {
+      "id": 55,
+      "type": "ImageFromBatch",
+      "pos": [
+        5860,
+        750
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 81
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            82
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "裁回精确 144 帧 (3.000s 无重帧)",
+      "widgets_values": [
+        0,
+        144
+      ],
+      "widgets_values_named": {
+        "batch_index": 0,
+        "length": 144
+      }
+    },
+    {
+      "id": 56,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        6230,
+        70
+      ],
+      "size": [
+        470,
+        560
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 82
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "meta_batch",
+          "type": "VHS_BatchManager",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "title": "★ A区成品 · 3s 1080p/720p 48fps 真循环壁纸",
+      "color": "#8a5a18",
+      "bgcolor": "#57390f",
+      "widgets_values": {
+        "frame_rate": 48,
+        "loop_count": 0,
+        "filename_prefix": "wallpaper/A_final_3s_1080p48_loop",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true
+      }
+    },
+    {
+      "id": 60,
+      "type": "LoadVideo",
+      "pos": [
+        940,
+        1230
+      ],
+      "size": [
+        340,
+        340
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "file",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "file"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            85
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "title": "B01 · 选入最终满意的 A_master_3s_24fps_loop.mp4",
+      "widgets_values": [
+        "wallpaper_rain_3s_master.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "wallpaper_rain_3s_master.mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 61,
+      "type": "MieTelaRuntimeSettingsV2",
+      "pos": [
+        940,
+        1610
+      ],
+      "size": [
+        340,
+        310
+      ],
+      "flags": {},
+      "order": 62,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "vram_budget",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "vram_budget"
+          }
+        },
+        {
+          "name": "attention_mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention_mode"
+          }
+        },
+        {
+          "name": "vae_tileshare",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "vae_tileshare"
+          }
+        },
+        {
+          "name": "residency_policy",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "residency_policy"
+          }
+        },
+        {
+          "name": "preload_codecs",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "preload_codecs"
+          }
+        },
+        {
+          "name": "ram_budget",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "ram_budget"
+          }
+        },
+        {
+          "name": "ram_budget.amount",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "ram_budget.amount"
+          }
+        },
+        {
+          "name": "ram_budget.unit",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "ram_budget.unit"
+          }
+        },
+        {
+          "name": "gpu_limit",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "gpu_limit"
+          }
+        },
+        {
+          "name": "refiner_residency",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "refiner_residency"
+          }
+        },
+        {
+          "name": "strict_fastpath",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "strict_fastpath"
+          }
+        },
+        {
+          "name": "keep_comfy_models",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "keep_comfy_models"
+          }
+        },
+        {
+          "name": "one_shot",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "one_shot"
+          }
+        },
+        {
+          "name": "gpu_device",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "gpu_device"
+          }
+        },
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "links": [
+            83
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaRuntimeSettingsV2"
+      },
+      "title": "B02 · SeedVR2 32G 满速稳态设置 (6G显存 / RAM 12GB)",
+      "widgets_values": [
+        "6gb",
+        "spark",
+        false,
+        "Release After Run",
+        "off",
+        "Custom",
+        12,
+        "GB",
+        "default",
+        "auto",
+        "default",
+        false,
+        "on",
+        "Follow ComfyUI"
+      ],
+      "widgets_values_named": {
+        "vram_budget": "6gb",
+        "attention_mode": "spark",
+        "vae_tileshare": false,
+        "residency_policy": "Release After Run",
+        "preload_codecs": "off",
+        "ram_budget": "Custom",
+        "ram_budget.amount": 12,
+        "ram_budget.unit": "GB",
+        "gpu_limit": "default",
+        "refiner_residency": "auto",
+        "strict_fastpath": "default",
+        "keep_comfy_models": false,
+        "one_shot": "on",
+        "gpu_device": "Follow ComfyUI"
+      }
+    },
+    {
+      "id": 62,
+      "type": "MieTelaUpscalerOptionsV2",
+      "pos": [
+        1340,
+        1230
+      ],
+      "size": [
+        410,
+        440
+      ],
+      "flags": {},
+      "order": 63,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "upscaler",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscaler"
+          }
+        },
+        {
+          "name": "decoder",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "decoder"
+          }
+        },
+        {
+          "name": "scale",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "scale"
+          }
+        },
+        {
+          "name": "scale.value",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "scale.value"
+          }
+        },
+        {
+          "name": "quant",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "quant"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "family",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "family"
+          }
+        },
+        {
+          "name": "family.color_fix",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "family.color_fix"
+          }
+        },
+        {
+          "name": "family.batch",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "family.batch"
+          }
+        },
+        {
+          "name": "family.batch.value",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "family.batch.value"
+          }
+        },
+        {
+          "name": "family.overlap",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "family.overlap"
+          }
+        },
+        {
+          "name": "family.tile",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "family.tile"
+          }
+        },
+        {
+          "name": "family.tile_overlap",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "family.tile_overlap"
+          }
+        },
+        {
+          "name": "family.noise",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "family.noise"
+          }
+        },
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "link": 83,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "links": [
+            84
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaUpscalerOptionsV2"
+      },
+      "title": "B03 · SeedVR2 3B ×2 精修配置 (color_fix=lab, batch=5)",
+      "widgets_values": [
+        "diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+        "vae/seedvr2_ema_vae_fp16.safetensors",
+        "Custom",
+        2.0,
+        "default",
+        "default",
+        "SeedVR2",
+        "lab",
+        "Custom",
+        5,
+        "default",
+        "default",
+        "default",
+        "default"
+      ],
+      "widgets_values_named": {
+        "upscaler": "diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+        "decoder": "vae/seedvr2_ema_vae_fp16.safetensors",
+        "scale": "Custom",
+        "scale.value": 2.0,
+        "quant": "default",
+        "seed": "default",
+        "family": "SeedVR2",
+        "family.color_fix": "lab",
+        "family.batch": "Custom",
+        "family.batch.value": 5,
+        "family.overlap": "default",
+        "family.tile": "default",
+        "family.tile_overlap": "default",
+        "family.noise": "default"
+      }
+    },
+    {
+      "id": 63,
+      "type": "MieTelaVideoUpscalerV2",
+      "pos": [
+        1810,
+        1230
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "options",
+          "type": "MIE_TELA_OPTIONS",
+          "link": 84
+        },
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 85
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            86
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaVideoUpscalerV2"
+      },
+      "title": "B04 · SeedVR2 3B 执行（3s 单条约 2~3 分钟）"
+    },
+    {
+      "id": 64,
+      "type": "SaveVideo",
+      "pos": [
+        1810,
+        1380
+      ],
+      "size": [
+        360,
+        310
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 86
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        },
+        {
+          "name": "format",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "format"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "codec"
+          }
+        },
+        {
+          "name": "codec.encoding",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "codec.encoding"
+          }
+        },
+        {
+          "name": "codec.encoding.crf",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "codec.encoding.crf"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            87
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "title": "B05 · 存档 2K SeedVR2 24fps 母带",
+      "widgets_values": [
+        "wallpaper/B_seedvr2_3s_2k_24fps_master",
+        "mp4",
+        "h264",
+        "re-encode",
+        14.0
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "wallpaper/B_seedvr2_3s_2k_24fps_master",
+        "format": "mp4",
+        "codec": "h264",
+        "codec.encoding": "re-encode",
+        "codec.encoding.crf": 14.0
+      }
+    },
+    {
+      "id": 65,
+      "type": "GetVideoComponents",
+      "pos": [
+        2230,
+        1230
+      ],
+      "size": [
+        330,
+        110
+      ],
+      "flags": {},
+      "order": 66,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 87
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            88
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "bit_depth",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "title": "解包 SeedVR2 帧序列"
+    },
+    {
+      "id": 66,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        2230,
+        1380
+      ],
+      "size": [
+        330,
+        270
+      ],
+      "flags": {},
+      "order": 67,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 88
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscale_method"
+          }
+        },
+        {
+          "name": "keep_proportion",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "keep_proportion"
+          }
+        },
+        {
+          "name": "pad_color",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "pad_color"
+          }
+        },
+        {
+          "name": "crop_position",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "crop_position"
+          }
+        },
+        {
+          "name": "divisible_by",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "divisible_by"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            100
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            90
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            91
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "title": "★ B06 · 精修输出分辨率 (1920×1080 或 2560×1440)",
+      "widgets_values": [
+        1920,
+        1080,
+        "lanczos",
+        "crop",
+        "0, 0, 0",
+        "center",
+        2,
+        "cpu"
+      ],
+      "widgets_values_named": {
+        "width": 1920,
+        "height": 1080,
+        "upscale_method": "lanczos",
+        "keep_proportion": "crop",
+        "pad_color": "0, 0, 0",
+        "crop_position": "center",
+        "divisible_by": 2,
+        "device": "cpu"
+      }
+    },
+    {
+      "id": 67,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        2230,
+        1690
+      ],
+      "size": [
+        330,
+        270
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 89
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 90,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 91,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscale_method"
+          }
+        },
+        {
+          "name": "keep_proportion",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "keep_proportion"
+          }
+        },
+        {
+          "name": "pad_color",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "pad_color"
+          }
+        },
+        {
+          "name": "crop_position",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "crop_position"
+          }
+        },
+        {
+          "name": "divisible_by",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "divisible_by"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            92,
+            101
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            131
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            132
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2"
+      },
+      "title": "原图同步缩放到 B区 分辨率",
+      "widgets_values": [
+        1920,
+        1080,
+        "lanczos",
+        "crop",
+        "0, 0, 0",
+        "center",
+        2,
+        "cpu"
+      ],
+      "widgets_values_named": {
+        "width": 1920,
+        "height": 1080,
+        "upscale_method": "lanczos",
+        "keep_proportion": "crop",
+        "pad_color": "0, 0, 0",
+        "crop_position": "center",
+        "divisible_by": 2,
+        "device": "cpu"
+      }
+    },
+    {
+      "id": 76,
+      "type": "UltralyticsDetectorProvider",
+      "pos": [
+        2620,
+        1230
+      ],
+      "size": [
+        320,
+        80
+      ],
+      "flags": {},
+      "order": 69,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "BBOX_DETECTOR",
+          "type": "BBOX_DETECTOR",
+          "links": [
+            93
+          ]
+        },
+        {
+          "name": "SEGM_DETECTOR",
+          "type": "SEGM_DETECTOR",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UltralyticsDetectorProvider"
+      },
+      "title": "B区独立人脸检测器",
+      "widgets_values": [
+        "bbox/face_yolov8m.pt"
+      ],
+      "widgets_values_named": {
+        "model_name": "bbox/face_yolov8m.pt"
+      }
+    },
+    {
+      "id": 77,
+      "type": "MieTelaFaceDetection",
+      "pos": [
+        2620,
+        1350
+      ],
+      "size": [
+        320,
+        250
+      ],
+      "flags": {},
+      "order": 70,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "IMAGE,VIDEO",
+          "link": 92
+        },
+        {
+          "name": "detector",
+          "type": "BBOX_DETECTOR",
+          "link": 93
+        },
+        {
+          "name": "confidence",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "confidence"
+          }
+        },
+        {
+          "name": "min_face",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "min_face"
+          }
+        },
+        {
+          "name": "max_fraction",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "max_fraction"
+          }
+        },
+        {
+          "name": "margin",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "margin"
+          }
+        },
+        {
+          "name": "smoothing",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "smoothing"
+          }
+        },
+        {
+          "name": "detect_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "detect_size"
+          }
+        },
+        {
+          "name": "protect",
+          "type": "MASK",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            130
+          ]
+        },
+        {
+          "name": "has_face",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "name": "preview",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "track",
+          "type": "MIE_TELA_FACE_TRACK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MieTelaFaceDetection"
+      },
+      "title": "B区独立人脸遮罩",
+      "widgets_values": [
+        0.25,
+        18,
+        0.75,
+        0.1,
+        5,
+        960
+      ],
+      "widgets_values_named": {
+        "confidence": 0.25,
+        "min_face": 18,
+        "max_fraction": 0.75,
+        "margin": 0.1,
+        "smoothing": 5,
+        "detect_size": 960
+      }
+    },
+    {
+      "id": 78,
+      "type": "ImpactGaussianBlurMask",
+      "pos": [
+        3380,
+        1380
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 75,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 130
+        },
+        {
+          "name": "kernel_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "kernel_size"
+          }
+        },
+        {
+          "name": "sigma",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "sigma"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            134
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImpactGaussianBlurMask"
+      },
+      "title": "B区人脸边缘羽化 (不覆盖躯干呼吸)",
+      "widgets_values": [
+        25,
+        10.0
+      ],
+      "widgets_values_named": {
+        "kernel_size": 25,
+        "sigma": 10.0
+      }
+    },
+    {
+      "id": 68,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        3380,
+        1520
+      ],
+      "size": [
+        320,
+        150
+      ],
+      "flags": {},
+      "order": 76,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 100
+        },
+        {
+          "name": "source",
+          "type": "IMAGE",
+          "link": 101
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "resize_source",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "resize_source"
+          }
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 135,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            103
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "title": "B07 · 非眨眼脸部锐度回贴 (保留眨眼与呼吸)",
+      "widgets_values": [
+        0,
+        0,
+        false
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": false
+      }
+    },
+    {
+      "id": 69,
+      "type": "LayerUtility: PurgeVRAM V2",
+      "pos": [
+        3000,
+        1230
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 77,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "anything",
+          "type": "*",
+          "link": 103
+        },
+        {
+          "name": "purge_cache",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "purge_cache"
+          }
+        },
+        {
+          "name": "purge_models",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "purge_models"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "any",
+          "type": "*",
+          "links": [
+            104,
+            105
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LayerUtility: PurgeVRAM V2"
+      },
+      "title": "B区 RIFE 前清场",
+      "widgets_values": [
+        true,
+        true
+      ],
+      "widgets_values_named": {
+        "purge_cache": true,
+        "purge_models": true
+      }
+    },
+    {
+      "id": 70,
+      "type": "ImageFromBatch",
+      "pos": [
+        3000,
+        1380
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 78,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 104
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            106
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "取第 0 帧补尾",
+      "widgets_values": [
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "batch_index": 0,
+        "length": 1
+      }
+    },
+    {
+      "id": 71,
+      "type": "ImageBatch",
+      "pos": [
+        3000,
+        1520
+      ],
+      "size": [
+        320,
+        80
+      ],
+      "flags": {},
+      "order": 79,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 105
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 106
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            108
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageBatch"
+      },
+      "title": "拼 73 帧闭环"
+    },
+    {
+      "id": 75,
+      "type": "FrameInterpolationModelLoader",
+      "pos": [
+        3000,
+        1640
+      ],
+      "size": [
+        320,
+        80
+      ],
+      "flags": {},
+      "order": 80,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INTERP_MODEL",
+          "type": "INTERP_MODEL",
+          "links": [
+            107
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolationModelLoader"
+      },
+      "title": "B区 RIFE v4.25 模型",
+      "widgets_values": [
+        "rife_v4.25.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "rife_v4.25.safetensors"
+      }
+    },
+    {
+      "id": 72,
+      "type": "FrameInterpolate",
+      "pos": [
+        3000,
+        1760
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 81,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "interp_model",
+          "type": "INTERP_MODEL",
+          "link": 107
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 108
+        },
+        {
+          "name": "multiplier",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "multiplier"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            109
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolate"
+      },
+      "title": "B08 · RIFE ×2 插帧 (24→48fps)",
+      "widgets_values": [
+        2
+      ],
+      "widgets_values_named": {
+        "multiplier": 2
+      }
+    },
+    {
+      "id": 73,
+      "type": "ImageFromBatch",
+      "pos": [
+        3380,
+        1230
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 82,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 109
+        },
+        {
+          "name": "batch_index",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "batch_index"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            110
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "title": "裁回精确 144 帧 (3.000s)",
+      "widgets_values": [
+        0,
+        144
+      ],
+      "widgets_values_named": {
+        "batch_index": 0,
+        "length": 144
+      }
+    },
+    {
+      "id": 74,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        3760,
+        1230
+      ],
+      "size": [
+        520,
+        560
+      ],
+      "flags": {},
+      "order": 83,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 110
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "meta_batch",
+          "type": "VHS_BatchManager",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VHS_VideoCombine"
+      },
+      "title": "★ B区旗舰成品 · 3s SeedVR2 3B 48fps 真循环壁纸",
+      "color": "#552d6e",
+      "bgcolor": "#381d4a",
+      "widgets_values": {
+        "frame_rate": 48,
+        "loop_count": 0,
+        "filename_prefix": "wallpaper/B_final_3s_SeedVR2_48fps_loop",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 15,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true
+      }
+    },
+    {
+      "id": 110,
+      "type": "MaskComposite",
+      "pos": [
+        920,
+        720
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 112
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 113
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "operation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "operation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            114
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "title": "A02G1 · 分离纯躯干 (躯干减人脸)",
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 111,
+      "type": "ImpactGaussianBlurMask",
+      "pos": [
+        1200,
+        720
+      ],
+      "size": [
+        320,
+        100
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 114
+        },
+        {
+          "name": "kernel_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "kernel_size"
+          }
+        },
+        {
+          "name": "sigma",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "sigma"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            115
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImpactGaussianBlurMask"
+      },
+      "title": "A02G2 · 躯干边缘柔化羽化",
+      "widgets_values": [
+        35,
+        14.0
+      ],
+      "widgets_values_named": {
+        "kernel_size": 35,
+        "sigma": 14.0
+      }
+    },
+    {
+      "id": 112,
+      "type": "SolidMask",
+      "pos": [
+        1200,
+        880
+      ],
+      "size": [
+        280,
+        120
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            116
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SolidMask"
+      },
+      "title": "★ A02H · 躯干呼吸软锁强度 (0.55微呼吸 / 0全放 / 1焊死)",
+      "widgets_values": [
+        0.55,
+        1312,
+        736
+      ],
+      "widgets_values_named": {
+        "value": 0.55,
+        "width": 1312,
+        "height": 736
+      }
+    },
+    {
+      "id": 113,
+      "type": "MaskComposite",
+      "pos": [
+        1500,
+        720
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 115
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 116
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "operation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "operation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            120,
+            123
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "title": "A02G3 · 生成灰度躯干软锁 (M_torso_soft)",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 115,
+      "type": "CreateFadeMaskAdvanced",
+      "pos": [
+        1200,
+        420
+      ],
+      "size": [
+        310,
+        210
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "points_string",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "points_string"
+          }
+        },
+        {
+          "name": "invert",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "invert"
+          }
+        },
+        {
+          "name": "frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "frames"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "interpolation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "interpolation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            117
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "★ A02I · 眨眼时序窗口 Pass1 (中段0.5~1.5s放开眨眼)",
+      "properties": {
+        "Node name for S&R": "CreateFadeMaskAdvanced"
+      },
+      "widgets_values": [
+        "0:(1.0),\n20:(1.0),\n24:(0.0),\n48:(0.0),\n52:(1.0),\n89:(1.0)",
+        false,
+        90,
+        1312,
+        736,
+        "ease_in_out"
+      ],
+      "widgets_values_named": {
+        "points_string": "0:(1.0),\n20:(1.0),\n24:(0.0),\n48:(0.0),\n52:(1.0),\n89:(1.0)",
+        "invert": false,
+        "frames": 90,
+        "width": 1312,
+        "height": 736,
+        "interpolation": "ease_in_out"
+      }
+    },
+    {
+      "id": 116,
+      "type": "MaskComposite",
+      "pos": [
+        1540,
+        420
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 117
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 118
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "operation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "operation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            119
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "title": "A02G4 · 90帧时序人脸眨眼遮罩 (M_face_p1)",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 117,
+      "type": "MaskComposite",
+      "pos": [
+        1840,
+        740
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 122
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 123
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "operation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "operation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            124,
+            125
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "title": "A02G6 · 合成静态预览 & Pass2 软锁遮罩 (脸1.0+躯干0.55)",
+      "widgets_values": [
+        0,
+        0,
+        "add"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "add"
+      }
+    },
+    {
+      "id": 118,
+      "type": "CreateFadeMaskAdvanced",
+      "pos": [
+        1540,
+        960
+      ],
+      "size": [
+        310,
+        210
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "points_string",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "points_string"
+          }
+        },
+        {
+          "name": "invert",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "invert"
+          }
+        },
+        {
+          "name": "frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "frames"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "interpolation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "interpolation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            126
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "A11A · 72帧眨眼避让回贴窗口 (避开眨眼段与躯干)",
+      "properties": {
+        "Node name for S&R": "CreateFadeMaskAdvanced"
+      },
+      "widgets_values": [
+        "0:(1.0),\n8:(1.0),\n12:(0.0),\n36:(0.0),\n40:(1.0),\n71:(1.0)",
+        false,
+        72,
+        1312,
+        736,
+        "ease_in_out"
+      ],
+      "widgets_values_named": {
+        "points_string": "0:(1.0),\n8:(1.0),\n12:(0.0),\n36:(0.0),\n40:(1.0),\n71:(1.0)",
+        "invert": false,
+        "frames": 72,
+        "width": 1312,
+        "height": 736,
+        "interpolation": "ease_in_out"
+      }
+    },
+    {
+      "id": 119,
+      "type": "MaskComposite",
+      "pos": [
+        1880,
+        960
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 126
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 127
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "operation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "operation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            128,
+            129
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "title": "A11B · 72帧仅非眨眼人脸回贴遮罩 (保锐眼+不盖眨眼/呼吸)",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 120,
+      "type": "CreateFadeMaskAdvanced",
+      "pos": [
+        1200,
+        2120
+      ],
+      "size": [
+        310,
+        210
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "points_string",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "points_string"
+          }
+        },
+        {
+          "name": "invert",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "invert"
+          }
+        },
+        {
+          "name": "frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "frames"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 131,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 132,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "interpolation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "interpolation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            133
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "B区72帧眨眼避让回贴窗口 (自动对齐B区尺寸)",
+      "properties": {
+        "Node name for S&R": "CreateFadeMaskAdvanced"
+      },
+      "widgets_values": [
+        "0:(1.0),\n8:(1.0),\n12:(0.0),\n36:(0.0),\n40:(1.0),\n71:(1.0)",
+        false,
+        72,
+        1920,
+        1080,
+        "ease_in_out"
+      ],
+      "widgets_values_named": {
+        "points_string": "0:(1.0),\n8:(1.0),\n12:(0.0),\n36:(0.0),\n40:(1.0),\n71:(1.0)",
+        "invert": false,
+        "frames": 72,
+        "width": 1920,
+        "height": 1080,
+        "interpolation": "ease_in_out"
+      }
+    },
+    {
+      "id": 121,
+      "type": "MaskComposite",
+      "pos": [
+        1540,
+        2120
+      ],
+      "size": [
+        320,
+        120
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 133
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 134
+        },
+        {
+          "name": "x",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "x"
+          }
+        },
+        {
+          "name": "y",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "y"
+          }
+        },
+        {
+          "name": "operation",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "operation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            135
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "title": "B区72帧非眨眼人脸回贴遮罩",
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      3,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      10,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      11,
+      0,
+      12,
+      1,
+      "BBOX_DETECTOR"
+    ],
+    [
+      5,
+      101,
+      1,
+      102,
+      0,
+      "SEGM_DETECTOR"
+    ],
+    [
+      6,
+      10,
+      0,
+      102,
+      1,
+      "IMAGE"
+    ],
+    [
+      7,
+      102,
+      0,
+      103,
+      0,
+      "MASK"
+    ],
+    [
+      12,
+      105,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      13,
+      10,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      14,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      20,
+      0,
+      21,
+      4,
+      "MIE_TELA_LORA_STACK"
+    ],
+    [
+      17,
+      22,
+      0,
+      23,
+      9,
+      "MIE_TELA_OPTIONS"
+    ],
+    [
+      18,
+      10,
+      0,
+      24,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      10,
+      0,
+      24,
+      1,
+      "IMAGE"
+    ],
+    [
+      20,
+      15,
+      0,
+      24,
+      3,
+      "MIE_TELA_H3_CANVAS"
+    ],
+    [
+      21,
+      21,
+      0,
+      25,
+      0,
+      "MIE_TELA_MODEL"
+    ],
+    [
+      22,
+      4,
+      0,
+      25,
+      1,
+      "STRING"
+    ],
+    [
+      23,
+      24,
+      0,
+      25,
+      9,
+      "MIE_TELA_FL2VA_REFERENCES"
+    ],
+    [
+      24,
+      23,
+      0,
+      25,
+      10,
+      "MIE_TELA_OPTIONS"
+    ],
+    [
+      25,
+      25,
+      2,
+      30,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      30,
+      0,
+      80,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      30,
+      0,
+      81,
+      0,
+      "IMAGE"
+    ],
+    [
+      28,
+      80,
+      0,
+      82,
+      0,
+      "IMAGE"
+    ],
+    [
+      29,
+      81,
+      0,
+      83,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      10,
+      0,
+      84,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      80,
+      0,
+      85,
+      0,
+      "IMAGE"
+    ],
+    [
+      32,
+      84,
+      0,
+      85,
+      1,
+      "IMAGE"
+    ],
+    [
+      33,
+      85,
+      0,
+      86,
+      0,
+      "IMAGE"
+    ],
+    [
+      34,
+      81,
+      0,
+      86,
+      1,
+      "IMAGE"
+    ],
+    [
+      35,
+      87,
+      0,
+      88,
+      0,
+      "MASK"
+    ],
+    [
+      37,
+      89,
+      0,
+      90,
+      0,
+      "MASK"
+    ],
+    [
+      38,
+      88,
+      0,
+      91,
+      0,
+      "MASK"
+    ],
+    [
+      39,
+      90,
+      0,
+      91,
+      1,
+      "MASK"
+    ],
+    [
+      40,
+      91,
+      0,
+      92,
+      0,
+      "MASK"
+    ],
+    [
+      41,
+      88,
+      0,
+      92,
+      1,
+      "MASK"
+    ],
+    [
+      42,
+      86,
+      0,
+      93,
+      0,
+      "IMAGE"
+    ],
+    [
+      43,
+      92,
+      0,
+      93,
+      7,
+      "MASK"
+    ],
+    [
+      44,
+      82,
+      0,
+      94,
+      0,
+      "IMAGE"
+    ],
+    [
+      45,
+      83,
+      0,
+      94,
+      1,
+      "IMAGE"
+    ],
+    [
+      46,
+      93,
+      0,
+      94,
+      3,
+      "MIE_TELA_H3_CANVAS"
+    ],
+    [
+      47,
+      21,
+      0,
+      95,
+      0,
+      "MIE_TELA_MODEL"
+    ],
+    [
+      48,
+      4,
+      0,
+      95,
+      1,
+      "STRING"
+    ],
+    [
+      49,
+      94,
+      0,
+      95,
+      9,
+      "MIE_TELA_FL2VA_REFERENCES"
+    ],
+    [
+      50,
+      23,
+      0,
+      95,
+      10,
+      "MIE_TELA_OPTIONS"
+    ],
+    [
+      51,
+      95,
+      2,
+      96,
+      0,
+      "IMAGE"
+    ],
+    [
+      52,
+      25,
+      2,
+      98,
+      0,
+      "IMAGE"
+    ],
+    [
+      53,
+      25,
+      2,
+      99,
+      0,
+      "IMAGE"
+    ],
+    [
+      54,
+      98,
+      0,
+      100,
+      0,
+      "IMAGE"
+    ],
+    [
+      55,
+      96,
+      0,
+      100,
+      1,
+      "IMAGE"
+    ],
+    [
+      56,
+      100,
+      0,
+      97,
+      0,
+      "IMAGE"
+    ],
+    [
+      57,
+      99,
+      0,
+      97,
+      1,
+      "IMAGE"
+    ],
+    [
+      58,
+      97,
+      0,
+      33,
+      0,
+      "IMAGE"
+    ],
+    [
+      59,
+      10,
+      0,
+      33,
+      1,
+      "IMAGE"
+    ],
+    [
+      61,
+      33,
+      0,
+      34,
+      0,
+      "IMAGE"
+    ],
+    [
+      62,
+      34,
+      0,
+      35,
+      0,
+      "VIDEO"
+    ],
+    [
+      63,
+      22,
+      0,
+      40,
+      10,
+      "MIE_TELA_OPTIONS"
+    ],
+    [
+      64,
+      40,
+      0,
+      41,
+      0,
+      "MIE_TELA_OPTIONS"
+    ],
+    [
+      65,
+      35,
+      0,
+      41,
+      1,
+      "VIDEO"
+    ],
+    [
+      66,
+      41,
+      0,
+      42,
+      0,
+      "VIDEO"
+    ],
+    [
+      67,
+      42,
+      0,
+      43,
+      0,
+      "IMAGE"
+    ],
+    [
+      68,
+      43,
+      0,
+      44,
+      0,
+      "IMAGE"
+    ],
+    [
+      69,
+      3,
+      0,
+      45,
+      0,
+      "IMAGE"
+    ],
+    [
+      70,
+      43,
+      1,
+      45,
+      1,
+      "INT"
+    ],
+    [
+      71,
+      43,
+      2,
+      45,
+      2,
+      "INT"
+    ],
+    [
+      72,
+      44,
+      0,
+      46,
+      0,
+      "IMAGE"
+    ],
+    [
+      73,
+      45,
+      0,
+      46,
+      1,
+      "IMAGE"
+    ],
+    [
+      75,
+      46,
+      0,
+      50,
+      0,
+      "IMAGE"
+    ],
+    [
+      76,
+      50,
+      0,
+      51,
+      0,
+      "IMAGE"
+    ],
+    [
+      77,
+      50,
+      0,
+      52,
+      0,
+      "IMAGE"
+    ],
+    [
+      78,
+      51,
+      0,
+      52,
+      1,
+      "IMAGE"
+    ],
+    [
+      79,
+      53,
+      0,
+      54,
+      0,
+      "INTERP_MODEL"
+    ],
+    [
+      80,
+      52,
+      0,
+      54,
+      1,
+      "IMAGE"
+    ],
+    [
+      81,
+      54,
+      0,
+      55,
+      0,
+      "IMAGE"
+    ],
+    [
+      82,
+      55,
+      0,
+      56,
+      0,
+      "IMAGE"
+    ],
+    [
+      83,
+      61,
+      0,
+      62,
+      14,
+      "MIE_TELA_OPTIONS"
+    ],
+    [
+      84,
+      62,
+      0,
+      63,
+      0,
+      "MIE_TELA_OPTIONS"
+    ],
+    [
+      85,
+      60,
+      0,
+      63,
+      1,
+      "VIDEO"
+    ],
+    [
+      86,
+      63,
+      0,
+      64,
+      0,
+      "VIDEO"
+    ],
+    [
+      87,
+      64,
+      0,
+      65,
+      0,
+      "VIDEO"
+    ],
+    [
+      88,
+      65,
+      0,
+      66,
+      0,
+      "IMAGE"
+    ],
+    [
+      89,
+      3,
+      0,
+      67,
+      0,
+      "IMAGE"
+    ],
+    [
+      90,
+      66,
+      1,
+      67,
+      1,
+      "INT"
+    ],
+    [
+      91,
+      66,
+      2,
+      67,
+      2,
+      "INT"
+    ],
+    [
+      92,
+      67,
+      0,
+      77,
+      0,
+      "IMAGE"
+    ],
+    [
+      93,
+      76,
+      0,
+      77,
+      1,
+      "BBOX_DETECTOR"
+    ],
+    [
+      100,
+      66,
+      0,
+      68,
+      0,
+      "IMAGE"
+    ],
+    [
+      101,
+      67,
+      0,
+      68,
+      1,
+      "IMAGE"
+    ],
+    [
+      103,
+      68,
+      0,
+      69,
+      0,
+      "IMAGE"
+    ],
+    [
+      104,
+      69,
+      0,
+      70,
+      0,
+      "IMAGE"
+    ],
+    [
+      105,
+      69,
+      0,
+      71,
+      0,
+      "IMAGE"
+    ],
+    [
+      106,
+      70,
+      0,
+      71,
+      1,
+      "IMAGE"
+    ],
+    [
+      107,
+      75,
+      0,
+      72,
+      0,
+      "INTERP_MODEL"
+    ],
+    [
+      108,
+      71,
+      0,
+      72,
+      1,
+      "IMAGE"
+    ],
+    [
+      109,
+      72,
+      0,
+      73,
+      0,
+      "IMAGE"
+    ],
+    [
+      110,
+      73,
+      0,
+      74,
+      0,
+      "IMAGE"
+    ],
+    [
+      111,
+      12,
+      0,
+      13,
+      0,
+      "MASK"
+    ],
+    [
+      112,
+      103,
+      0,
+      110,
+      0,
+      "MASK"
+    ],
+    [
+      113,
+      12,
+      0,
+      110,
+      1,
+      "MASK"
+    ],
+    [
+      114,
+      110,
+      0,
+      111,
+      0,
+      "MASK"
+    ],
+    [
+      115,
+      111,
+      0,
+      113,
+      0,
+      "MASK"
+    ],
+    [
+      116,
+      112,
+      0,
+      113,
+      1,
+      "MASK"
+    ],
+    [
+      117,
+      115,
+      0,
+      116,
+      0,
+      "MASK"
+    ],
+    [
+      118,
+      13,
+      0,
+      116,
+      1,
+      "MASK"
+    ],
+    [
+      119,
+      116,
+      0,
+      104,
+      0,
+      "MASK"
+    ],
+    [
+      120,
+      113,
+      0,
+      104,
+      1,
+      "MASK"
+    ],
+    [
+      121,
+      104,
+      0,
+      15,
+      7,
+      "MASK"
+    ],
+    [
+      122,
+      13,
+      0,
+      117,
+      0,
+      "MASK"
+    ],
+    [
+      123,
+      113,
+      0,
+      117,
+      1,
+      "MASK"
+    ],
+    [
+      124,
+      117,
+      0,
+      105,
+      0,
+      "MASK"
+    ],
+    [
+      125,
+      117,
+      0,
+      89,
+      0,
+      "MASK"
+    ],
+    [
+      126,
+      118,
+      0,
+      119,
+      0,
+      "MASK"
+    ],
+    [
+      127,
+      13,
+      0,
+      119,
+      1,
+      "MASK"
+    ],
+    [
+      128,
+      119,
+      0,
+      33,
+      5,
+      "MASK"
+    ],
+    [
+      129,
+      119,
+      0,
+      46,
+      5,
+      "MASK"
+    ],
+    [
+      130,
+      77,
+      0,
+      78,
+      0,
+      "MASK"
+    ],
+    [
+      131,
+      67,
+      1,
+      120,
+      3,
+      "INT"
+    ],
+    [
+      132,
+      67,
+      2,
+      120,
+      4,
+      "INT"
+    ],
+    [
+      133,
+      120,
+      0,
+      121,
+      0,
+      "MASK"
+    ],
+    [
+      134,
+      78,
+      0,
+      121,
+      1,
+      "MASK"
+    ],
+    [
+      135,
+      121,
+      0,
+      68,
+      5,
+      "MASK"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "① 入口区 · 原图 & 提示词 & 内存清场（上游出图连 00 总入口即可）",
+      "bounding": [
+        -40,
+        -10,
+        880,
+        770
+      ],
+      "color": "#235766",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "② A区-Pass1 · 首尾同帧防漂移主段（90f 切头去尾 → 保留 49f 匀速主段 Body）",
+      "bounding": [
+        900,
+        -10,
+        1860,
+        1110
+      ],
+      "color": "#245c3d",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "③ A区-Pass2 · 39帧潜空间双向惯性桥接（0% 虚化重影 → 精确 3.00s 24fps 母带）",
+      "bounding": [
+        2820,
+        -10,
+        2120,
+        1110
+      ],
+      "color": "#2a4e7c",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "④ A区-输出 · 极速 720p/1080p 3s 48fps 成品（RelayVSR×2 + CAS + 锁眼 + RIFE）",
+      "bounding": [
+        5000,
+        -10,
+        1740,
+        1110
+      ],
+      "color": "#7a591e",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "⑤ B区 · 终稿单条 SeedVR2 3B 旗舰精修（默认已静音；满意后选中本组按 Ctrl+M 启用）",
+      "bounding": [
+        900,
+        1160,
+        3440,
+        960
+      ],
+      "color": "#552d6e",
+      "font_size": 26,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.42,
+      "offset": [
+        100,
+        340
+      ]
+    },
+    "ue_links": []
+  },
+  "version": 0.4
+}

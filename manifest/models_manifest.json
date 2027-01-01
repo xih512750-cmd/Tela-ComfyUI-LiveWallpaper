@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "pack_name": "Tela × ComfyUI 通用 3s 零虚化真循环壁纸整合包（轻量化合规版）",
+  "tela_runtime": {
+    "recommended_version": "v0.6.1",
+    "abi": 5,
+    "license": "BSL-1.1 (Sfumato AI)",
+    "note": "推荐直接在 ComfyUI 内点 Tela Check Runtime -> Update Tela 拉取；本脚本也支持从官方 GitHub Release 下载并严格校验 SHA-256。",
+    "windows_cu128": {
+      "name": "tela-windows-x86_64.zip",
+      "url": "https://github.com/sfumato-ai/tela/releases/download/v0.6.1/tela-windows-x86_64.zip",
+      "sha256": "03174e30bbf4fbf157ab88ae984ef118a860dedfffa8f027107a8287f8ef5776"
+    },
+    "windows_cu134": {
+      "name": "tela-windows-x86_64-cu134.zip",
+      "url": "https://github.com/sfumato-ai/tela/releases/download/v0.6.1/tela-windows-x86_64-cu134.zip",
+      "sha256": "eaf963b01386ad2d49f3e07035a7bedd369d617e4195a7fb362415fee385b076"
+    }
+  },
+  "models": [
+    {
+      "id": "fl2va_dit_nvfp4",
+      "name": "MiniMax-H3 FL2VA 主模型 (NVFP4)",
+      "group": "core",
+      "rel_path": "diffusion_models/minimax-h3-fl2va-nvfp4.safetensors",
+      "expected_bytes": 12827373904,
+      "license": "MiniMax H3 Community License Agreement",
+      "sources": [
+        {
+          "name": "ModelScope (国内直连)",
+          "url": "https://modelscope.cn/models/ZhuYichuan/tela-models/resolve/master/diffusion_models/minimax-h3-fl2va-nvfp4.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/sfumato-ai/MiniMax-H3-NVFP4/resolve/main/dit/minimax-h3-fl2va-nvfp4.safetensors",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "qwen3vl_32b_te",
+      "name": "Qwen3-VL 32B 文本编码器 (NVFP4-AWQ)",
+      "group": "core",
+      "rel_path": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "expected_bytes": 15687142551,
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "name": "ModelScope (国内直连)",
+          "url": "https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "h3_video_vae_fp16",
+      "name": "MiniMax-H3 Video VAE (FP16 满血解码)",
+      "group": "core",
+      "rel_path": "vae/minimax_h3_video_vae_fp16.safetensors",
+      "expected_bytes": 5207808496,
+      "license": "MiniMax H3 Community License Agreement",
+      "sources": [
+        {
+          "name": "ModelScope (国内直连)",
+          "url": "https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/vae/minimax_h3_video_vae_fp16.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "h3_audio_vae_fp32",
+      "name": "MiniMax-H3 Audio VAE (FP32)",
+      "group": "core",
+      "rel_path": "vae/minimax_h3_audio_vae_fp32.safetensors",
+      "expected_bytes": 605254808,
+      "license": "MiniMax H3 Community License Agreement",
+      "sources": [
+        {
+          "name": "ModelScope (国内直连)",
+          "url": "https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/vae/minimax_h3_audio_vae_fp32.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "fl2v_turbo_8step_lora",
+      "name": "MiniMax-H3 FL2V Turbo 8步加速 LoRA",
+      "group": "core",
+      "rel_path": "loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "expected_bytes": 1956193000,
+      "license": "Apache-2.0 / Upstream LightX2V",
+      "sources": [
+        {
+          "name": "ModelScope (国内直连)",
+          "url": "https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "hf-mirror (国内镜像)",
+          "url": "https://hf-mirror.com/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "relayvsr_x2_dit",
+      "name": "RelayVSR x2 极速视频超分主模型 (INT8 ConvRot)",
+      "group": "core",
+      "rel_path": "diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+      "expected_bytes": 5163295248,
+      "license": "Upstream RelayVSR / Comfy-Org",
+      "sources": [
+        {
+          "name": "ModelScope (国内直连)",
+          "url": "https://modelscope.cn/models/ZhuYichuan/tela-models/resolve/master/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "hf-mirror (国内镜像)",
+          "url": "https://hf-mirror.com/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "relayvsr_x2_vae",
+      "name": "RelayVSR x2 Flash 解码器 (FP32)",
+      "group": "core",
+      "rel_path": "vae/relayvsr_flash_vae_x2_fp32.safetensors",
+      "expected_bytes": 127759464,
+      "license": "Upstream RelayVSR / Comfy-Org",
+      "sources": [
+        {
+          "name": "ModelScope (国内直连)",
+          "url": "https://modelscope.cn/models/ZhuYichuan/tela-models/resolve/master/vae/relayvsr_flash_vae_x2_fp32.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "hf-mirror (国内镜像)",
+          "url": "https://hf-mirror.com/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "rife_v425",
+      "name": "RIFE v4.25 视频补帧模型 (24->48fps)",
+      "group": "core",
+      "rel_path": "frame_interpolation/rife_v4.25.safetensors",
+      "expected_bytes": 22674688,
+      "license": "MIT (ECCV2022-RIFE / Comfy-Org)",
+      "sources": [
+        {
+          "name": "ModelScope (国内直连)",
+          "url": "https://modelscope.cn/models/Comfy-Org/Frame-Interpolation/resolve/master/frame_interpolation/rife_v4.25.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "hf-mirror (国内镜像)",
+          "url": "https://hf-mirror.com/Comfy-Org/Frame-Interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/Comfy-Org/Frame-Interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "yolo_face_v8m",
+      "name": "YOLO 人脸自动检测模型 (face_yolov8m.pt)",
+      "group": "core",
+      "rel_path": "ultralytics/bbox/face_yolov8m.pt",
+      "expected_bytes": 52026019,
+      "license": "AGPL-3.0 (Ultralytics / Bingsu adetailer)",
+      "sources": [
+        {
+          "name": "hf-mirror (国内直连)",
+          "url": "https://hf-mirror.com/Bingsu/adetailer/resolve/main/face_yolov8m.pt",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "yolo_person_v8m_seg",
+      "name": "YOLO 人物躯干分割模型 (person_yolov8m-seg.pt)",
+      "group": "core",
+      "rel_path": "ultralytics/segm/person_yolov8m-seg.pt",
+      "expected_bytes": 54827683,
+      "license": "AGPL-3.0 (Ultralytics / Bingsu adetailer)",
+      "sources": [
+        {
+          "name": "hf-mirror (国内直连)",
+          "url": "https://hf-mirror.com/Bingsu/adetailer/resolve/main/person_yolov8m-seg.pt",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/Bingsu/adetailer/resolve/main/person_yolov8m-seg.pt",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "seedvr2_3b_dit",
+      "name": "SeedVR2 3B 终稿精修主模型 (B区可选 · INT8 ConvRot)",
+      "group": "zone_b",
+      "rel_path": "diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+      "expected_bytes": 3458259704,
+      "license": "Apache-2.0 (ByteDance-Seed / Comfy-Org)",
+      "sources": [
+        {
+          "name": "ModelScope (国内直连)",
+          "url": "https://modelscope.cn/models/ZhuYichuan/tela-models/resolve/master/diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "hf-mirror (国内镜像)",
+          "url": "https://hf-mirror.com/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_3b_int8_convrot.safetensors",
+          "use_proxy": true
+        }
+      ]
+    },
+    {
+      "id": "seedvr2_ema_vae",
+      "name": "SeedVR2 EMA VAE (B区可选 · FP16)",
+      "group": "zone_b",
+      "rel_path": "vae/seedvr2_ema_vae_fp16.safetensors",
+      "expected_bytes": 501324814,
+      "license": "Apache-2.0 (ByteDance-Seed / Comfy-Org)",
+      "sources": [
+        {
+          "name": "ModelScope (国内直连)",
+          "url": "https://modelscope.cn/models/ZhuYichuan/tela-models/resolve/master/vae/seedvr2_ema_vae_fp16.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "hf-mirror (国内镜像)",
+          "url": "https://hf-mirror.com/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors",
+          "use_proxy": false
+        },
+        {
+          "name": "HuggingFace (官方)",
+          "url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/seedvr2_ema_vae_fp16.safetensors",
+          "use_proxy": true
+        }
+      ]
+    }
+  ]
+}

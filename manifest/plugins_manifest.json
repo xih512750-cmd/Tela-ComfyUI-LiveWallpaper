@@ -1,0 +1,110 @@
+{
+  "required_core_files": [
+    {
+      "rel_path": "comfy_extras/nodes_frame_interpolation.py",
+      "role": "ComfyUI 内置 RIFE 插帧节点 (FrameInterpolationModelLoader / FrameInterpolate)"
+    },
+    {
+      "rel_path": "comfy_extras/nodes_video.py",
+      "role": "ComfyUI 内置视频封装节点 (CreateVideo / SaveVideo / GetVideoComponents)"
+    },
+    {
+      "rel_path": "comfy_extras/nodes_mask.py",
+      "role": "ComfyUI 内置遮罩运算节点 (GrowMask / MaskComposite / ImageCompositeMasked)"
+    },
+    {
+      "rel_path": "comfy_extras/nodes_primitive.py",
+      "role": "ComfyUI 内置多行文本节点 (PrimitiveStringMultiline)"
+    }
+  ],
+  "required_python_packages": [
+    {
+      "import_name": "torch",
+      "pip_name": "torch",
+      "role": "PyTorch CUDA 推理底座"
+    },
+    {
+      "import_name": "av",
+      "pip_name": "av",
+      "role": "PyAV 视频编解码 (ComfyUI-Mie-Tela 必需)"
+    },
+    {
+      "import_name": "cv2",
+      "pip_name": "opencv-python",
+      "role": "OpenCV 图像处理 (VHS / Impact / KJNodes)"
+    },
+    {
+      "import_name": "ultralytics",
+      "pip_name": "ultralytics",
+      "role": "YOLO 人脸与躯干自动检测 (Impact-Subpack)"
+    },
+    {
+      "import_name": "PIL",
+      "pip_name": "pillow",
+      "role": "Pillow 图像读写"
+    },
+    {
+      "import_name": "numpy",
+      "pip_name": "numpy",
+      "role": "NumPy 数值运算"
+    }
+  ],
+  "required_custom_nodes": [
+    {
+      "folder": "ComfyUI-Mie-Tela",
+      "key_files": ["__init__.py", "sampler_v2.py", "h3_canvas.py"],
+      "repo": "https://github.com/MieMieeeee/ComfyUI-Mie-Tela",
+      "zip_url": "https://github.com/MieMieeeee/ComfyUI-Mie-Tela/archive/refs/heads/main.zip",
+      "license": "MIT",
+      "role": "Tela 官方桥接节点（前端 100% ComfyUI，后端静默调用原生 tela.exe）"
+    },
+    {
+      "folder": "ComfyUI-KJNodes",
+      "key_files": ["__init__.py"],
+      "repo": "https://github.com/kijai/ComfyUI-KJNodes",
+      "zip_url": "https://github.com/kijai/ComfyUI-KJNodes/archive/refs/heads/main.zip",
+      "license": "GPL-3.0",
+      "role": "ImageResizeKJv2 / CrossFadeImages / CreateFadeMaskAdvanced（时序眨眼窗口）"
+    },
+    {
+      "folder": "ComfyUI-Impact-Pack",
+      "key_files": ["__init__.py"],
+      "repo": "https://github.com/ltdrdata/ComfyUI-Impact-Pack",
+      "zip_url": "https://github.com/ltdrdata/ComfyUI-Impact-Pack/archive/refs/heads/Main.zip",
+      "license": "GPL-3.0",
+      "role": "SegmDetectorCombined_v2 / ImpactGaussianBlurMask"
+    },
+    {
+      "folder": "ComfyUI-Impact-Subpack",
+      "key_files": ["__init__.py"],
+      "repo": "https://github.com/ltdrdata/ComfyUI-Impact-Subpack",
+      "zip_url": "https://github.com/ltdrdata/ComfyUI-Impact-Subpack/archive/refs/heads/main.zip",
+      "license": "GPL-3.0",
+      "role": "UltralyticsDetectorProvider (YOLO face + person segm)"
+    },
+    {
+      "folder": "ComfyUI-VideoHelperSuite",
+      "key_files": ["__init__.py"],
+      "repo": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite",
+      "zip_url": "https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite/archive/refs/heads/main.zip",
+      "license": "GPL-3.0",
+      "role": "VHS_VideoCombine (H.264 High yuv420p MP4)"
+    },
+    {
+      "folder": "ComfyUI_essentials",
+      "key_files": ["__init__.py"],
+      "repo": "https://github.com/cubiq/ComfyUI_essentials",
+      "zip_url": "https://github.com/cubiq/ComfyUI_essentials/archive/refs/heads/main.zip",
+      "license": "GPL-3.0",
+      "role": "ImageCASharpening+ / MaskBatch+ / MaskExpandBatch+"
+    },
+    {
+      "folder": "ComfyUI_LayerStyle",
+      "key_files": ["__init__.py"],
+      "repo": "https://github.com/chflame163/ComfyUI_LayerStyle",
+      "zip_url": "https://github.com/chflame163/ComfyUI_LayerStyle/archive/refs/heads/main.zip",
+      "license": "MIT",
+      "role": "LayerUtility: PurgeVRAM V2 (保留缓存的显存/内存清场)"
+    }
+  ]
+}
