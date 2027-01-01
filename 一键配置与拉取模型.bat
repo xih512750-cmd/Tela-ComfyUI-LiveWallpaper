@@ -1,5 +1,4 @@
 @echo off
-chcp 65001 >nul
 setlocal EnableExtensions EnableDelayedExpansion
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
@@ -43,6 +42,15 @@ if defined PY goto :run_script
 call :try_python "!BASE_DIR!\..\..\venv\Scripts\python.exe"
 if defined PY goto :run_script
 
+rem 1) Auto-detect running ComfyUI python.exe (zero-click even with no system Python!)
+chcp 65001 >nul
+for /f "usebackq tokens=1,2 delims=|" %%A in (`powershell -NoProfile -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwBpAGwAZQBuAHQAbAB5AEMAbwBuAHQAaQBuAHUAZQAnADsAWwBDAG8AbgBzAG8AbABlAF0AOgA6AE8AdQB0AHAAdQB0AEUAbgBjAG8AZABpAG4AZwA9AFsAUwB5AHMAdABlAG0ALgBUAGUAeAB0AC4ARQBuAGMAbwBkAGkAbgBnAF0AOgA6AFUAVABGADgAOwBHAGUAdAAtAEMAaQBtAEkAbgBzAHQAYQBuAGMAZQAgAFcAaQBuADMAMgBfAFAAcgBvAGMAZQBzAHMAIAAtAEYAaQBsAHQAZQByACAAIgBOAGEAbQBlAD0AJwBwAHkAdABoAG8AbgAuAGUAeABlACcAIgAgAHwAIABXAGgAZQByAGUALQBPAGIAagBlAGMAdAAgAHsAIAAkAF8ALgBDAG8AbQBtAGEAbgBkAEwAaQBuAGUAIAAtAG0AYQB0AGMAaAAgACcAQwBvAG0AZgB5AFUASQB8AG0AYQBpAG4AXAAuAHAAeQAnACAALQBhAG4AZAAgACQAXwAuAEUAeABlAGMAdQB0AGEAYgBsAGUAUABhAHQAaAAgAC0AYQBuAGQAIAAkAF8ALgBFAHgAZQBjAHUAdABhAGIAbABlAFAAYQB0AGgAIAAtAG4AbwB0AG0AYQB0AGMAaAAgACcAVwBpAG4AZABvAHcAcwBBAHAAcABzACcAIAB9ACAAfAAgAFMAZQBsAGUAYwB0AC0ATwBiAGoAZQBjAHQAIAAtAEYAaQByAHMAdAAgADEAIAB8ACAARgBvAHIARQBhAGMAaAAtAE8AYgBqAGUAYwB0ACAAewAgACQAcAA9ACQAXwAuAEUAeABlAGMAdQB0AGEAYgBsAGUAUABhAHQAaAA7ACAAJABkAD0AKABTAHAAbABpAHQALQBQAGEAdABoACAAKABTAHAAbABpAHQALQBQAGEAdABoACAAJABwACAALQBQAGEAcgBlAG4AdAApACAALQBQAGEAcgBlAG4AdAApADsAIABpAGYAKABUAGUAcwB0AC0AUABhAHQAaAAgACgASgBvAGkAbgAtAFAAYQB0AGgAIAAkAGQAIAAnAEMAbwBtAGYAeQBVAEkAXABtAGEAaQBuAC4AcAB5ACcAKQApAHsAJABjAD0ASgBvAGkAbgAtAFAAYQB0AGgAIAAkAGQAIAAnAEMAbwBtAGYAeQBVAEkAJwB9AGUAbABzAGUAewAkAGMAPQAkAGQAfQA7ACAAVwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAoACQAcAAgACsAIAAnAHwAJwAgACsAIAAkAGMAKQAgAH0A 2^>nul`) do (
+    if not defined PY call :try_python "%%A"
+    if defined PY if not defined COMFY_DIR set "COMFY_DIR=%%B"
+)
+if defined PY goto :run_script
+
+rem 2) Scan system Python in PATH (skip Microsoft Store WindowsApps fake stub)
 for /f "delims=" %%P in ('where python 2^>nul') do (
     if not defined PY call :try_python "%%P"
 )
@@ -55,13 +63,22 @@ if defined PY goto :run_script
 
 :ask_user_dir
 echo.
-echo [提示] 未在系统 PATH 找到可用的 Python 3.10+（已自动跳过微软商店占位假 Python）。
-echo 请把你的 ComfyUI 整合包文件夹（内含 python_embeded 或 python 目录）直接拖到本窗口后按回车：
-echo （也可以直接把 python.exe 拖进来）
+echo ========================================================================
+echo  [INFO] No system Python 3.10+ found in PATH (WindowsApps stub skipped).
+echo  [TIP]  Please select your ComfyUI folder (containing python_embeded
+echo         or python) in the popup window, OR drag it here and press Enter.
+echo ========================================================================
 echo.
 set "USER_DIR="
-set /p "USER_DIR=ComfyUI 文件夹路径: "
+for /f "usebackq delims=" %%D in (`powershell -NoProfile -STA -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwBpAGwAZQBuAHQAbAB5AEMAbwBuAHQAaQBuAHUAZQAnADsAWwBDAG8AbgBzAG8AbABlAF0AOgA6AE8AdQB0AHAAdQB0AEUAbgBjAG8AZABpAG4AZwA9AFsAUwB5AHMAdABlAG0ALgBUAGUAeAB0AC4ARQBuAGMAbwBkAGkAbgBnAF0AOgA6AFUAVABGADgAOwBBAGQAZAAtAFQAeQBwAGUAIAAtAEEAcwBzAGUAbQBiAGwAeQBOAGEAbQBlACAAUwB5AHMAdABlAG0ALgBXAGkAbgBkAG8AdwBzAC4ARgBvAHIAbQBzADsAJABmAD0ATgBlAHcALQBPAGIAagBlAGMAdAAgAFMAeQBzAHQAZQBtAC4AVwBpAG4AZABvAHcAcwAuAEYAbwByAG0AcwAuAEYAbwBsAGQAZQByAEIAcgBvAHcAcwBlAHIARABpAGEAbABvAGcAOwAkAGYALgBEAGUAcwBjAHIAaQBwAHQAaQBvAG4APQAnAFMAZQBsAGUAYwB0ACAAeQBvAHUAcgAgAEMAbwBtAGYAeQBVAEkAIAByAG8AbwB0ACAAZgBvAGwAZABlAHIAIAAoAGMAbwBuAHQAYQBpAG4AaQBuAGcAIABwAHkAdABoAG8AbgBfAGUAbQBiAGUAZABlAGQAIABvAHIAIABwAHkAdABoAG8AbgApACcAOwBpAGYAKAAkAGYALgBTAGgAbwB3AEQAaQBhAGwAbwBnACgAKQAgAC0AZQBxACAAJwBPAEsAJwApAHsAIABXAHIAaQB0AGUALQBPAHUAdABwAHUAdAAgACQAZgAuAFMAZQBsAGUAYwB0AGUAZABQAGEAdABoACAAfQA= 2^>nul`) do (
+    set "USER_DIR=%%D"
+)
+if defined USER_DIR goto :use_user_dir
+echo Drag and drop your ComfyUI folder here and press Enter (or python.exe):
+set /p "USER_DIR=ComfyUI folder: "
 if not defined USER_DIR goto :err_no_py
+
+:use_user_dir
 set USER_DIR=!USER_DIR:"=!
 if not defined USER_DIR goto :err_no_py
 :trim_user_dir
@@ -76,23 +93,25 @@ if defined PY goto :run_script
 
 :err_no_py
 echo.
-echo [错误] 仍未找到可用的 Python 3.10+ 环境！
-echo 解决方法（二选一）：
-echo   1. 把你的 ComfyUI 整合包根目录（含 python_embeded 或 python 文件夹）直接拖到本 .bat 图标上运行；
-echo   2. 或把整个 TelaWallpaperPack 文件夹放进 ComfyUI 整合包目录后再双击运行。
+echo [ERROR] Could not find Python 3.10+ in the selected folder!
+echo How to fix (choose any one):
+echo   1. Start ComfyUI first, then double-click this .bat (auto-detected!).
+echo   2. Drag your ComfyUI root folder (with python_embeded or python) onto this .bat.
+echo   3. Put TelaWallpaperPack inside your ComfyUI root folder and double-click.
 echo.
 pause
 exit /b 1
 
 :err_missing_script
-echo [错误] 找不到核心脚本：!SCRIPT!
-echo 请务必先把压缩包【完整解压】到本地文件夹后再双击运行，不要在压缩包预览窗口里直接双击！
+echo [ERROR] Missing script: !SCRIPT!
+echo Please EXTRACT the entire .zip archive first! Do NOT run inside ZIP preview.
 echo.
 pause
 exit /b 1
 
 :run_script
-echo [启动] Python: !PY!
+chcp 65001 >nul
+echo [OK] Python: !PY!
 if defined CLI_MODE goto :run_cli
 if defined COMFY_DIR goto :run_with_dir
 "!PY!" -u "!SCRIPT!"
@@ -105,7 +124,7 @@ goto :after_run
 :after_run
 set "EXIT_CODE=!ERRORLEVEL!"
 echo.
-if not "!EXIT_CODE!"=="0" echo [提示] 脚本退出码: !EXIT_CODE!
+if not "!EXIT_CODE!"=="0" echo [INFO] Script exited with code: !EXIT_CODE!
 pause
 exit /b !EXIT_CODE!
 
